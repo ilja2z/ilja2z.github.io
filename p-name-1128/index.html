@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preview · Smoother name motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1795822299">
+<style>
+.pv{padding-top:40px}
+.pv h2{font-size:1rem;margin:0 0 4px;color:var(--text)}
+.pv p.note{color:var(--muted);margin:0 0 24px;max-width:60ch;font-size:.95rem}
+.var{border-top:1px solid var(--line);padding:28px 0 40px}
+.var .hero{padding:0}
+.var .hero h1{margin:0}
+.badge{position:fixed;left:12px;bottom:12px;z-index:9999;background:#52E0A1;color:#06130E;font:600 12px/1 Instrument Sans,sans-serif;padding:8px 12px;border-radius:999px}
+/* turn off the live site's name animation inside this page */
+.var .hero h1 .first,.var .hero h1 .last{animation:none}
+
+/* 1. Smoothed swap: weight driven by a registered number, sub-pixel text */
+@property --w1{syntax:'<number>';inherits:false;initial-value:800}
+@property --w2{syntax:'<number>';inherits:false;initial-value:200}
+@keyframes sw1{0%,15%,100%{--w1:800}50%,65%{--w1:240}}
+@keyframes sw2{0%,15%,100%{--w2:200}50%,65%{--w2:760}}
+.v1 h1{text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+.v1 .hero h1 .first{font-variation-settings:'wght' var(--w1);animation:sw1 14s cubic-bezier(.37,0,.63,1) infinite}
+.v1 .hero h1 .last{font-variation-settings:'wght' var(--w2);animation:sw2 14s cubic-bezier(.37,0,.63,1) infinite}
+
+/* 2. Transparent wave: letter shapes stay still, a soft translucent wave flows through the name */
+@keyframes flow{0%{-webkit-mask-position:100% 0;mask-position:100% 0}55%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+.v2 .hero h1 .nm{display:inline-block;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.28) 50%,#000 62%,#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.28) 50%,#000 62%,#000 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:flow 9s cubic-bezier(.37,0,.63,1) infinite;will-change:mask-position}
+
+@media (prefers-reduced-motion:reduce){.var *{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="badge">Preview · not published</div>
+<main class="wrap pv">
+  <h2>Two smoother options for the name</h2>
+  <p class="note">Please open this on your phone: the jitter only shows on iPhone, and I can't reproduce Safari here.</p>
+
+  <section class="var v1"><h2>1. Same swap, smoothed</h2><p class="note">Illia thins while Vostrikov fills. Weight now changes as one continuous value with sub-pixel text, a little slower (14 s).</p>
+    <div class="hero"><h1><span class="first">Illia</span> <span class="last">Vostrikov</span><span class="role">Head of Design, hands-on</span></h1></div></section>
+
+  <section class="var v2"><h2>2. Transparent wave</h2><p class="note">Letters keep their shape (Illia bold, Vostrikov light). A soft translucent wave flows through the name every 9 s. Runs on the graphics card, so it stays smooth on any phone.</p>
+    <div class="hero"><h1><span class="nm"><span class="first">Illia</span> <span class="last">Vostrikov</span></span><span class="role">Head of Design, hands-on</span></h1></div></section>
+</main>
+</body>
+</html>
