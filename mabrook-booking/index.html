@@ -359,10 +359,19 @@ body.rec .page{display:flex;min-height:100vh;min-height:100dvh;justify-content:c
 .timer i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.view.in,.view.back-in,.sheet,.dim,.toast,.alertc{animation-duration:.01s!important}}
+
+/* phone visitors: the app alone, full screen, like a native app (add ?full to see the whole page) */
+body.bare{background:#000}
+body.bare .page{padding:0}
+body.bare .feed .bg{background-position:-887px center;background-size:auto max(100%,812px)}
+body.bare .device{padding:0;border-radius:0;box-shadow:none;background:none;width:auto}
+body.bare .device::before,body.bare .device::after{display:none}
+body.bare .device .screen{border-radius:0}
+body.bare .island,body.bare .homebar,body.bare .sb{display:none}
 </style>
 </head>
 <body>
-<script>if(/[?&]rec\b/.test(location.search))document.body.classList.add('rec');</script>
+<script>if(/[?&]rec\b/.test(location.search))document.body.classList.add('rec');else if(!/[?&]full\b/.test(location.search)&&innerWidth<600)document.body.classList.add('rec','bare');</script>
 <header class="top">
   <a class="me" href="https://illiavostrikov.com/" aria-label="Illia Vostrikov, home"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1C4A3A"/><text x="32" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" letter-spacing="-1" fill="#52E0A1">IV</text></svg><span>Illia Vostrikov</span></a>
   <a class="pill" href="https://illiavostrikov.com/work/mabrook/">← Mabrook case</a>
@@ -891,6 +900,13 @@ $('#jump').addEventListener('change', e=>{
 /* fit the phone on small screens */
 const device = $('#device');
 function fit(){
+  if(document.body.classList.contains('bare')){
+    const sw = 375, minH = 780;
+    const scr = document.getElementById('screen');
+    let z = innerWidth/sw, H = innerHeight/z;
+    if(H < minH){ H = minH; z = innerHeight/minH; }   // short screens: keep the layout, scale it down
+    device.style.zoom = z; if(scr) scr.style.height = H+'px'; return;
+  }
   const rec = document.body.classList.contains('rec');
   const availW = innerWidth - 24, availH = innerHeight - 32;
   let z = rec ? Math.min(1, availH/836, availW/399) : Math.min(1, availW/399);

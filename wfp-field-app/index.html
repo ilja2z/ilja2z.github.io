@@ -348,10 +348,18 @@ body.rec .page{display:flex;min-height:100vh;min-height:100dvh;justify-content:c
 @keyframes toast{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.w-view.in,.w-view.back,.w-sheet,.w-dim,.w-toast,.w-start,.w-load .spin{animation-duration:.01s!important}}
 .app :focus-visible{outline:2px solid var(--info);outline-offset:2px}
+
+/* phone visitors: the app alone, full screen, like a native app (add ?full to see the whole page) */
+body.bare{background:#000}
+body.bare .page{padding:0}
+body.bare .device{padding:0;border-radius:0;box-shadow:none;background:none;width:auto}
+body.bare .device::before,body.bare .device::after{display:none}
+body.bare .device .screen{border-radius:0}
+body.bare .island,body.bare .homebar{display:none}
 </style>
 </head>
 <body>
-<script>if(/[?&]rec\b/.test(location.search))document.body.classList.add('rec');</script>
+<script>if(/[?&]rec\b/.test(location.search))document.body.classList.add('rec');else if(!/[?&]full\b/.test(location.search)&&innerWidth<600)document.body.classList.add('rec','bare');</script>
 <header class="top">
   <a class="me" href="https://illiavostrikov.com/" aria-label="Illia Vostrikov, home"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1C4A3A"/><text x="32" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" letter-spacing="-1" fill="#52E0A1">IV</text></svg><span>Illia Vostrikov</span></a>
   <a class="pill" href="https://illiavostrikov.com/work/wfp/">← WFP Logistics Cluster case</a>
@@ -870,6 +878,13 @@ $('#jump').addEventListener('change', e=>{
 
 /* ---------- fit the phone on small screens ---------- */
 function fit(){
+  if(document.body.classList.contains('bare')){
+    const full = S && S.tier==='full', sw = full ? 390 : 360, minH = full ? 820 : 620;
+    const scr = document.getElementById('screen');
+    let z = innerWidth/sw, H = innerHeight/z;
+    if(H < minH){ H = minH; z = innerHeight/minH; }   // short screens: keep the layout, scale it down
+    device.style.zoom = z; if(scr) scr.style.height = H+'px'; return;
+  }
   const rec = document.body.classList.contains('rec');
   const full = S && S.tier==='full', w = full ? 414 : 384, h = full ? 868 : 720;
   const availW = innerWidth - 24, availH = innerHeight - 32;
