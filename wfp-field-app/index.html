@@ -357,6 +357,93 @@ body.bare .device::before,body.bare .device::after{display:none}
 body.bare .w-sb,body.bare .w-homebar{display:none}
 body.bare .device .screen{border-radius:0}
 body.bare .island,body.bare .homebar{display:none}
+
+/* ---- v2: pin halo, report types, docked button, menu, emergency mode, ready, filmstrip, Android camera + picker ---- */
+.w-acc{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(192,58,43,.14);border:1px solid rgba(192,58,43,.45);animation:accp 2.4s ease-out infinite;pointer-events:none;transition:left .25s var(--ease-out),top .25s var(--ease-out)}
+@keyframes accp{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.w-rtile.avail{box-shadow:inset 0 0 0 2px var(--brand);position:relative}
+.w-rtile.avail .tag{position:absolute;top:8px;right:8px;font-size:11px;line-height:16px;font-weight:600;color:#fff;background:var(--brand);border-radius:99px;padding:2px 8px}
+.w-rtile.na{opacity:.38}
+.w-dock{flex:none;position:relative;z-index:2;margin-top:-28px;padding:28px 16px 12px;background:linear-gradient(rgba(246,246,246,0),var(--bg-subtle) 45%)}
+.w-drawer{position:absolute;top:0;bottom:0;left:0;width:84%;z-index:21;background:var(--brand);color:#fff;display:flex;flex-direction:column;animation:drw .3s var(--ease-out);box-shadow:4px 0 24px rgba(0,0,0,.25)}
+@keyframes drw{from{transform:translateX(-100%)}to{transform:none}}
+.w-drawer .dtop{display:flex;align-items:center;justify-content:space-between;padding:20px 12px 16px 20px}
+.w-drawer .dtop .logo{height:34px}
+.w-drawer .x{width:40px;height:40px;display:grid;place-items:center}
+.w-drawer .x img,.w-drawer .it img{filter:brightness(0) invert(1)}
+.w-drawer .who{margin:0 16px 8px;padding:12px;border-radius:8px;background:rgba(255,255,255,.12);font-size:13px;line-height:18px}
+.w-drawer .who b{display:block;font-size:15px;line-height:22px}
+.w-drawer nav{flex:1;overflow:auto;padding:4px 8px;scrollbar-width:none}
+.w-drawer .it{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 12px;border-radius:8px;font-size:15px;color:#fff;text-align:left}
+.w-drawer .it:active,.w-drawer .it.on{background:rgba(255,255,255,.16)}
+.w-drawer .it img{width:22px;height:22px}
+.w-drawer .it .em{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.2)}
+.w-drawer .sep{height:1px;background:rgba(255,255,255,.2);margin:8px 12px}
+.w-drawer .ver{padding:12px 20px 20px;font-size:12px;opacity:.7}
+.w-em{padding:16px;display:flex;flex-direction:column;gap:16px}
+.w-emcard{background:#fff;border-radius:8px;overflow:hidden}
+.w-emcard .bar{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--info);color:#fff;font-weight:600;font-size:15px}
+.w-emcard .bar img{width:22px;height:22px;filter:brightness(0) invert(1)}
+.w-emcard p{padding:14px;margin:0;color:var(--text-secondary)}
+.w-emlbl{font-size:13px;font-weight:600;color:var(--text-secondary);margin:4px 2px -8px}
+.w-emlist{background:#fff;border-radius:8px}
+.w-emrow{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border-top:1px solid #eee;font-size:15px;text-align:left}
+.w-emrow:first-child{border-top:0}
+.w-emrow .r{width:20px;height:20px;border-radius:50%;border:2px solid #bbb;flex:none}
+.w-emrow[aria-checked="true"] .r{border-color:var(--info);background:var(--info);box-shadow:inset 0 0 0 3px #fff}
+.w-emtog{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border-radius:8px;min-height:56px;padding:0 14px;font-size:15px;font-weight:600;text-align:left}
+.w-sw{width:52px;height:30px;border-radius:99px;background:#ccc;position:relative;transition:background .2s;flex:none}
+.w-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s var(--ease-out)}
+.w-sw[aria-checked="true"]{background:#5E8E3E}
+.w-sw[aria-checked="true"]::after{transform:translateX(22px)}
+.w-ban.mis{background:var(--info)}
+.w-ready{position:absolute;left:24px;right:24px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:rise .35s var(--ease-out)}
+.w-ready .okl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600}
+.w-ready .w-btn{min-height:54px;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.w-tour.rdy .w-pp{display:none}
+.w-tour.rdy .txt{margin-top:16px}
+.w-tour.rdy .w-dots{margin-top:20px}
+.w-tour .track{position:absolute;top:0;left:0;height:360px;display:flex;gap:16px;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
+.w-tour .track img{position:static!important;flex:none;width:358px;height:360px;transition:none!important}
+.w-tour .txt{transition:opacity .3s}
+.a-dim{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.4);animation:fade .2s}
+.a-cam{position:absolute;inset:0;z-index:41;background:#000;color:#fff;display:flex;flex-direction:column;animation:fade .2s;font-family:Roboto,var(--font)}
+.a-cam .tb{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.a-cam .tb button{width:40px;height:40px;display:grid;place-items:center}
+.a-cam .vf{position:relative;flex:1;background:#111 center/cover no-repeat;overflow:hidden}
+.a-cam .vf::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.35) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.35) 66.6%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.35) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.35) 66.6%,transparent 66.8%)}
+.a-cam .zoom{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px}
+.a-cam .zoom span{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:12px}
+.a-cam .zoom span.on{color:#FFD54F;font-weight:700}
+.a-cam .modes{flex:none;display:flex;justify-content:center;gap:22px;font-size:13px;letter-spacing:.06em;padding:14px 0 4px;color:rgba(255,255,255,.6)}
+.a-cam .modes b{color:#FFD54F;font-weight:600}
+.a-cam .ctl{flex:none;height:116px;display:flex;align-items:center;justify-content:space-around;padding:0 24px}
+.a-cam .shut{width:76px;height:76px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.a-cam .shut::after{content:"";width:60px;height:60px;border-radius:50%;background:#fff;transition:transform .12s}
+.a-cam .shut:active::after{transform:scale(.88)}
+.a-cam .thumb{width:46px;height:46px;border-radius:50%;background:#333 center/cover no-repeat;border:2px solid #fff}
+.a-cam .flip{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.a-cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
+.a-cam .flash.go{animation:camflash .4s ease-out}
+@keyframes camflash{0%{opacity:.95}100%{opacity:0}}
+.a-cam .rev{flex:none;height:136px;display:flex;align-items:center;justify-content:space-around;padding:0 40px}
+.a-cam .rev button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#fff}
+.a-cam .rev i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.a-cam .rev .ok i{background:#fff}
+.a-pick{position:absolute;left:0;right:0;bottom:0;top:7%;z-index:41;background:#fff;border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:sheet .3s var(--ease-out);font-family:Roboto,var(--font);color:#1b1b1f}
+.a-pick .grab{width:32px;height:4px;border-radius:2px;background:#c4c6d0;margin:14px auto 4px;flex:none}
+.a-pick .hd{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 20px;flex:none}
+.a-pick .hd b{flex:1;font-size:20px;line-height:28px;font-weight:400}
+.a-pick .hd button{width:40px;height:40px;display:grid;place-items:center}
+.a-pick .tabs{display:flex;gap:8px;padding:4px 20px 12px;flex:none}
+.a-pick .tabs span{padding:6px 16px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid #c4c6d0;color:#44474e}
+.a-pick .tabs span.on{background:#D7E3FF;border-color:#D7E3FF;color:#001B3E}
+.a-pick .scroll{flex:1;overflow:auto;padding:0 0 16px;scrollbar-width:none}
+.a-pick h5{margin:10px 20px 8px;font-size:14px;font-weight:500;color:#44474e}
+.a-pick .g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px}
+.a-pick .g button{aspect-ratio:1;background:#ddd center/cover no-repeat;display:block}
+.a-pick .g button:active{opacity:.7}
+.a-pick .note{font-size:12px;line-height:16px;color:#44474e;text-align:center;padding:14px 24px 4px}
 </style>
 </head>
 <body>
@@ -501,6 +588,15 @@ const OLD_REPORTS = [
   {id:'r3', c:'landslide', date:'2023-01-31', time:'19:01', st:'unsent'},
   {id:'r4', c:'landslide', date:'2023-01-31', time:'19:01', st:'error'}
 ];
+const EMS = ['Sudan','Haiti','Ukraine','Mozambique','Yemen'];
+const CAM_BG = 'url(img/ss.webp) 45% center/cover no-repeat';
+const PHOTOS = [
+  {d:'Today', bg:'url(img/ss.webp) 30% 70%/260% no-repeat'},{d:'Today', bg:'url(img/so.webp) center 80%/cover no-repeat'},{d:'Today', bg:'url(img/ss.webp) center/cover no-repeat'},
+  {d:'Today', bg:'url(img/algeria.webp) 75% 75%/230% no-repeat'},{d:'Yesterday', bg:'url(img/so.webp) center 40%/170% no-repeat'},{d:'Yesterday', bg:'url(img/algeria.webp) 15% center/cover no-repeat'},
+  {d:'Yesterday', bg:'url(img/bf.webp) center/cover no-repeat'},{d:'Yesterday', bg:'url(img/ss.webp) 85% 35%/240% no-repeat'},{d:'Yesterday', bg:'url(img/heli.webp) 60% center/cover no-repeat'},
+  {d:'Yesterday', bg:'url(img/so.webp) 20% 90%/240% no-repeat'},{d:'Yesterday', bg:'url(img/algeria.webp) 55% 85%/200% no-repeat'},{d:'Yesterday', bg:'url(img/bf.webp) 70% 90%/220% no-repeat'}
+];
+const photoBg = () => S.photo === true ? PHOTOS[0].bg : S.photo;
 const ST_LABEL = {sent:'Sent', draft:'Draft', unsent:'Unsent', error:'Error', sending:'Sending'};
 
 /* ---------- state ---------- */
@@ -516,7 +612,7 @@ function fresh(sc){
   return { scenario:sc, tier:seed.tier, screen:seed.screen, hist:[], loadMs:seed.loadMs||16000, drop:!!seed.drop, autoBack:!!seed.autoBack,
     agreed:false, nudge:false, loading:false, pct:0, done:false, paused:false, tour:0,
     country:null, n1:'files', follow:new Set(), more:false, q:'', n2:'sync', setupDone:false,
-    online:false, rep:newRep(), photo:false, pin:{x:50,y:46}, desc:'', reports:OLD_REPORTS.map(r=>({...r})), notice:null, sheet:null };
+    online:false, rep:newRep(), photo:false, pin:{x:50,y:46}, desc:'', reports:OLD_REPORTS.map(r=>({...r})), notice:null, sheet:null, sys:null, em:{on:false, c:'Sudan'} };
 }
 const newRep = () => ({type:null, c:null, pass:null});
 
@@ -527,9 +623,9 @@ function sb(){
 }
 function hd(title, opt={}){
   const left = opt.back ? `<button class="hb l" data-act="back" aria-label="Back"><img class="flip" src="${IC('caret')}" alt="" width="24" height="24"></button>`
-    : opt.menu ? `<button class="hb l" data-act="noop" data-note="The side menu" aria-label="Menu"><img src="${IC('menu')}" alt="" width="24" height="24"></button>` : '';
+    : opt.menu ? `<button class="hb l" data-act="menu" aria-label="Menu"><img src="${IC('menu')}" alt="" width="24" height="24"></button>` : '';
   const right = opt.close ? `<button class="hb r1" data-act="cancel" aria-label="Close the report"><img src="${IC('close')}" alt="" width="24" height="24"></button>`
-    : opt.bell ? `<button class="hb r2" data-act="noop" data-note="Sending a warning" aria-label="Send a warning"><img src="${IC('send-warning')}" alt="" width="24" height="24"></button><button class="hb r1" data-act="noop" data-note="Notifications" aria-label="Notifications"><img src="${IC('bell')}" alt="" width="24" height="24"></button><span class="dot"></span>` : '';
+    : opt.bell ? `<button class="hb r2" data-act="emergency" aria-label="Emergency mode"><img src="${IC('send-warning')}" alt="" width="24" height="24"></button><button class="hb r1" data-act="noop" data-note="Notifications" aria-label="Notifications"><img src="${IC('bell')}" alt="" width="24" height="24"></button><span class="dot"></span>` : '';
   return `<header class="w-hd">${left}<span class="ttl">${title}</span>${right}</header>`;
 }
 function tabs(active){
@@ -554,18 +650,18 @@ function vWelcome(){
   </div>`;
 }
 function loaderHtml(){
-  if(S.done) return `<div class="w-load" id="ld"><span class="ok"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Offline data ready<small><button data-act="start">Start the app now</button></small></span></div>`;
+  if(S.done) return `<div class="w-ready" id="ld"><button class="w-btn wht" data-act="start">Start the app <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6l6 6-6 6" stroke="#C03A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="okl"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#fff" stroke-width="1.6"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Offline data ready</span></div>`;
   return `<div class="w-load" id="ld"><img class="spin" src="${IC('loader')}" alt=""><span><span id="ldt">${S.paused ? 'Weak signal, retrying…' : 'Loading data...'}</span><small id="ldp">${Math.floor(S.pct)}% · ${S.paused ? 'the download resumes on its own' : 'you can keep reading'}</small></span></div>`;
 }
 function vTour(){
   const last = S.tour === TOUR.length-1, c = TOUR[S.tour];
-  return `<div class="w-red w-tour">
+  return `<div class="w-red w-tour ${S.done?'rdy':''}">
     <img class="logo" src="${IC('logo')}" alt="Logistics Cluster">
-    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="App tour, card ${S.tour+1} of ${TOUR.length}"><img src="img/${c.img}.webp" alt="" width="358" height="360"></div>
-    <p class="txt">${c.txt}</p>
+    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="App tour, card ${S.tour+1} of ${TOUR.length}"><div class="track" id="track" style="transform:translateX(${-S.tour*374}px)">${TOUR.map(t=>`<img src="img/${t.img}.webp" alt="" width="358" height="360" draggable="false">`).join('')}</div></div>
+    <p class="txt" id="ttxt">${c.txt}</p>
     <div class="w-dots" role="tablist">${TOUR.map((_,i)=>`<button role="tab" data-act="dot" data-v="${i}" aria-current="${i===S.tour}" aria-label="Card ${i+1}"></button>`).join('')}</div>
     <button class="w-pp" data-act="privacy">Privacy Policy</button>
-    ${last && S.done ? `<button class="w-start" data-act="start">Ready. Start The APP <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6l6 6-6 6" stroke="#C03A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : loaderHtml()}
+    ${loaderHtml()}
   </div>`;
 }
 function stepHead(n, title, text){
@@ -617,9 +713,10 @@ function vFollow(){
 function vHome(){
   const c = S.country && COUNTRIES.find(x=>x.k===S.country);
   const n = S.follow.size;
-  return `<div class="w-view ${anim}">${sb()}${hd('Home',{menu:true,bell:true})}
+  const em = S.em.on;
+  return `<div class="w-view ${anim}">${sb()}${hd('Home',{menu:true,bell:true})}${em ? `<div class="w-ban em"><img src="${IC('target')}" alt="">Emergency mode · ${esc(S.em.c)}</div>` : ''}
     <div class="w-body">
-      <div class="w-banner"><img src="img/heli.webp" alt=""><h1>Welcome to</h1><p>The Global Logistics Cluster</p></div>
+      <div class="w-banner"><img src="img/heli.webp" alt="">${em ? `<h1>${esc(S.em.c)} emergency</h1><p>Mission updates come first</p>` : `<h1>Welcome to</h1><p>The Global Logistics Cluster</p>`}</div>
       <div class="w-home">
         <label class="w-input" style="height:40px"><input type="search" placeholder="Find a Document, activity or etc." aria-label="Search" data-act="noopfocus"><img src="${IC('search')}" alt=""></label>
         <div class="w-grid">
@@ -632,9 +729,9 @@ function vHome(){
           <button class="w-tile trn" data-act="noop" data-note="Trainings"><span class="cnt">123</span><img class="i" src="${IC('trainings')}" alt="">Upcoming trainings</button>
         </div>
         ${n ? `<p class="w-follow">Following <b>${n}</b> ${n===1?'activity':'activities'}: ${esc([...S.follow].slice(0,3).join(', '))}${n>3?` and ${n-3} more`:''}</p>` : ''}
-        <div style="margin-top:${n?24:56}px"><button class="w-btn pri" data-act="report">Submit report</button></div>
+        <div style="height:24px"></div>
       </div>
-    </div>${tabs('home')}</div>`;
+    </div><div class="w-dock"><button class="w-btn pri" data-act="report">Submit report</button></div>${tabs('home')}</div>`;
 }
 
 /* ---------- Flow 2 screens ---------- */
@@ -644,7 +741,7 @@ function vMap(){
 }
 function vType(){
   return `<div class="w-view ${anim}">${sb()}${hd('Reports',{back:true,close:true})}
-    <div class="w-body"><div class="w-tiles4">${RTYPES.map(r => `<button class="w-rtile" data-act="rtype" data-v="${r.k}"><img src="${IC(r.i)}" alt="">${r.t}</button>`).join('')}</div></div>${tabs('pin')}</div>`;
+    <div class="w-body"><div class="w-tiles4">${RTYPES.map(r => r.k==='access' ? `<button class="w-rtile avail" data-act="rtype" data-v="${r.k}"><span class="tag">Available</span><img src="${IC(r.i)}" alt="">${r.t}</button>` : `<button class="w-rtile na" data-act="rtype" data-v="${r.k}" aria-disabled="true"><img src="${IC(r.i)}" alt="">${r.t}</button>`).join('')}</div></div>${tabs('pin')}</div>`;
 }
 function vConstraint(){
   return `<div class="w-view ${anim}">${sb()}${hd('Type of constraint',{back:true,close:true})}
@@ -654,7 +751,7 @@ function vPhoto(){
   return `<div class="w-view ${anim}">${sb()}${hd('Photo',{back:true,close:true})}
     <div class="w-body" style="display:flex;flex-direction:column">
       <div class="w-photo2"><button class="w-pcard" data-act="photo" data-v="take"><img src="${IC('photo')}" alt="">Take a photo</button><button class="w-pcard" data-act="photo" data-v="pick"><img src="${IC('gallery')}" alt="">Pick a photo</button></div>
-      ${S.photo ? `<div class="w-attached"><span class="th" aria-hidden="true"></span><span class="tx"><b>Photo added</b>2.4 MB → 34 KB, compressed for 2G</span><button data-act="rmphoto">Remove</button></div>` : ''}
+      ${S.photo ? `<div class="w-attached"><span class="th" aria-hidden="true" style="background:${photoBg()}"></span><span class="tx"><b>Photo added</b>2.4 MB → 34 KB, compressed for 2G</span><button data-act="rmphoto">Remove</button></div>` : ''}
       <div class="w-fill"></div>
       ${S.notice==='photo' ? `<p class="w-inline" role="alert">Add a photo first. It helps dispatch see how bad the road is.</p>` : ''}
       <div class="w-bottom"><button class="w-btn pri" data-act="next" data-v="photo" aria-disabled="${!S.photo}">Next step</button></div>
@@ -662,7 +759,7 @@ function vPhoto(){
 }
 function vLocation(){
   return `<div class="w-view ${anim}">${sb()}${hd('Location',{back:true,close:true})}
-    <div class="w-map" id="map" data-act="drop" aria-label="Offline map. Tap to move the pin"><img class="w-pin" src="${IC('pin')}" alt="" style="left:${S.pin.x}%;top:${S.pin.y}%">
+    <div class="w-map" id="map" data-act="drop" aria-label="Offline map. Tap to move the pin"><span class="w-acc" style="left:${S.pin.x}%;top:${S.pin.y}%"></span><img class="w-pin" src="${IC('pin')}" alt="" style="left:${S.pin.x}%;top:${S.pin.y}%">
       <div class="w-loccard"><p><b>${(18.62 - (S.pin.y-46)*0.012).toFixed(3)}° N, ${(72.29 + (S.pin.x-50)*0.011).toFixed(3)}° W</b>GPS ±12 m · offline map tiles, 250 MB cached. Tap the map to move the pin.</p><button class="w-btn pri" data-act="next" data-v="location">Confirm location</button></div>
     </div>${tabs('pin')}</div>`;
 }
@@ -693,6 +790,38 @@ function vReports(){
     </div>${tabs('pin')}</div>`;
 }
 
+function vEmergency(){
+  const on = S.em.on;
+  return `<div class="w-view ${anim}">${sb()}${hd('Emergency mode',{back:true})}
+    <div class="w-body"><div class="w-em">
+      <div class="w-emcard"><div class="bar"><img src="${IC('target')}" alt="">Mission mode</div><p>The selected emergency becomes your landing page. You receive only its notifications and file downloads.</p></div>
+      <p class="w-emlbl">Emergency</p>
+      <div class="w-emlist" role="radiogroup" aria-label="Emergency">${EMS.map(c => `<button class="w-emrow" role="radio" aria-checked="${S.em.c===c}" data-act="emc" data-v="${c}"><span>${c}</span><span class="r"></span></button>`).join('')}</div>
+      <button class="w-emtog" data-act="emtog" role="switch" aria-checked="${on}">Emergency mode<span class="w-sw" aria-checked="${on}"></span></button>
+    </div></div>
+    <div class="w-dock"><button class="w-btn pri" data-act="emsave">Save</button></div>${tabs('home')}</div>`;
+}
+function sysHtml(){
+  if(S.sys==='camera' || S.sys==='review'){
+    const rev = S.sys==='review';
+    return `<div class="a-cam" role="dialog" aria-label="Camera">
+      <div class="tb"><button data-act="sysclose" aria-label="Close camera"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>${rev ? '' : `<span style="display:flex;gap:6px"><button aria-label="Flash off" data-act="noop" data-note="Flash settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button><button aria-label="Settings" data-act="noop" data-note="Camera settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>`}</div>
+      <div class="vf" style="background:${CAM_BG}">${rev ? '' : `<div class="zoom"><span>.5</span><span class="on">1×</span><span>2</span></div>`}<div class="flash" id="flash"></div></div>
+      ${rev ? `<div class="rev"><button data-act="retake"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>Retake</button><button class="ok" data-act="usephoto"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1b1b1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Use photo</button></div>`
+        : `<div class="modes"><span>VIDEO</span><b>PHOTO</b><span>PORTRAIT</span></div><div class="ctl"><button class="thumb" style="background:${PHOTOS[1].bg}" data-act="gallery" aria-label="Open gallery"></button><button class="shut" data-act="shoot" aria-label="Take photo"></button><button class="flip" data-act="noop" data-note="Switching cameras" aria-label="Switch camera"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M5 3v4h4M19 21v-4h-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
+    </div>`;
+  }
+  if(S.sys==='gallery'){
+    const grp = d => PHOTOS.map((p,i)=>[p,i]).filter(([p])=>p.d===d).map(([p,i]) => `<button style="background:${p.bg}" data-act="gpick" data-v="${i}" aria-label="Photo ${i+1}, ${d.toLowerCase()}"></button>`).join('');
+    return `<div class="a-dim" data-act="sysclose"></div><div class="a-pick" role="dialog" aria-label="Select a photo"><span class="grab"></span>
+      <div class="hd"><b>Select a photo</b><button data-act="sysclose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#44474e" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div class="tabs"><span class="on">Photos</span><span>Albums</span></div>
+      <div class="scroll"><h5>Today</h5><div class="g">${grp('Today')}</div><h5>Yesterday</h5><div class="g">${grp('Yesterday')}</div>
+      <p class="note">This app can only access the photo you pick</p></div></div>`;
+  }
+  return '';
+}
+
 /* ---------- sheets ---------- */
 function sheetHtml(){
   if(!S.sheet) return '';
@@ -700,23 +829,34 @@ function sheetHtml(){
   if(S.sheet==='country') inner = `<h3>Pick a country</h3><p class="sp">Updates and offline files for this country come first. Sample list.</p>
     <div class="scroll" role="radiogroup" aria-label="Country">${COUNTRIES.map(c => `<button class="w-crow" role="radio" aria-checked="${S.country===c.k}" data-act="country" data-v="${c.k}"><img src="${countryImg(c)}" alt=""><span class="tx">${c.k}<small>${c.note}</small></span><span class="tick"></span></button>`).join('')}</div>`;
   if(S.sheet==='privacy') inner = `<h3>Privacy Policy</h3><p class="sp">Sample text for the prototype</p><div class="body"><p>The app stores the data you download and the reports you create on this phone, so they work offline.</p><p>Reports are sent to the Logistics Cluster only when you submit them and the phone has a connection.</p></div><div class="btns"><button class="w-btn pri" data-act="closesheet">Got it</button></div>`;
+  if(S.sheet==='menu'){
+    const I = [['home','tab-home','Home'],['map','tab-pin','Current map'],['ops','operation','Operations'],['prep','preparedness','Preparedness projects'],['reports','edit','My reports'],['em','target','Emergency mode'],['events','tab-cal','Events and trainings']];
+    return `<div class="w-dim" data-act="closesheet"></div><aside class="w-drawer" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="dtop"><img class="logo" src="${IC('logo')}" alt="Logistics Cluster"><button class="x" data-act="closesheet" aria-label="Close menu"><img src="${IC('close')}" alt="" width="24" height="24"></button></div>
+      <div class="who"><b>Field officer</b>Signed in · offline data ready</div>
+      <nav>${I.map(([k,i,t]) => `<button class="it ${S.screen==='home'&&k==='home'?'on':''}" data-act="mi" data-v="${k}"><img src="${IC(i)}" alt="">${t}${k==='em' && S.em.on ? `<span class="em">${esc(S.em.c)}</span>` : ''}</button>`).join('')}
+        <div class="sep"></div>
+        <button class="it" data-act="mi" data-v="privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacy Policy</button>
+        <button class="it" data-act="mi" data-v="settings"><img src="${IC('question')}" alt="">Help and settings</button></nav>
+      <p class="ver">Logistics Cluster · version 3.2</p></aside>`;
+  }
   if(S.sheet==='cancel') inner = `<h3>Leave this report?</h3><p class="sp">Nothing is lost if you save it as a draft. You can finish it later from Reports.</p><div class="btns"><button class="w-btn pri" data-act="savedraft">Save as draft</button><button class="w-btn sec" data-act="discard">Discard report</button><button class="w-btn" style="color:var(--text-secondary)" data-act="closesheet">Keep editing</button></div>`;
   return `<div class="w-dim" data-act="closesheet"></div><div class="w-sheet" role="dialog" aria-modal="true"><span class="grab"></span>${inner}</div>`;
 }
 
 /* ---------- render ---------- */
-const VIEWS = {welcome:vWelcome, tour:vTour, focus:vFocus, follow:vFollow, home:vHome, map:vMap, rtype:vType, constraint:vConstraint, photo:vPhoto, location:vLocation, pass:vPass, desc:vDesc, reports:vReports};
+const VIEWS = {emergency:vEmergency, welcome:vWelcome, tour:vTour, focus:vFocus, follow:vFollow, home:vHome, map:vMap, rtype:vType, constraint:vConstraint, photo:vPhoto, location:vLocation, pass:vPass, desc:vDesc, reports:vReports};
 function render(a){
   if(a !== undefined) anim = a;
   const ae = document.activeElement, keep = ae && ae.id && app.contains(ae) ? ae.id : null, pos = keep && ae.selectionStart;
-  app.innerHTML = VIEWS[S.screen]() + sheetHtml() + (S.toast ? `<div class="w-toast" style="bottom:${hasTabs() ? (S.tier==='full'?98:76) : 24}px" role="status"><span class="${S.toast.warn?'wa':'ok'}">${S.toast.warn?'!':''}</span><span>${S.toast.text}</span></div>` : '');
+  app.innerHTML = VIEWS[S.screen]() + sheetHtml() + sysHtml() + (S.toast ? `<div class="w-toast" style="bottom:${hasTabs() ? (S.tier==='full'?98:76) : 24}px" role="status"><span class="${S.toast.warn?'wa':'ok'}">${S.toast.warn?'!':''}</span><span>${S.toast.text}</span></div>` : '');
   anim = '';
   if(keep){ const el = document.getElementById(keep); if(el){ el.focus({preventScroll:true}); try{ el.setSelectionRange(pos,pos); }catch(e){} } }
   device.className = 'device ' + (S.tier==='full' ? 'ios' : 'droid');
   $('#devlabel').innerHTML = S.tier==='full' ? '<b>Full tier</b> · iPhone · 390 px' : '<b>Lite tier</b> · Android 8, 1 GB RAM, 2G · 360 px';
-  bindStage(); fit();
+  bindStage(); tourAuto(); fit();
 }
-const hasTabs = () => ['home','map','rtype','constraint','photo','location','pass','desc','reports'].includes(S.screen);
+const hasTabs = () => ['emergency','home','map','rtype','constraint','photo','location','pass','desc','reports'].includes(S.screen);
 function go(s){ S.hist.push(S.screen); S.screen = s; S.notice = null; S.toast = null; render('in'); ptrack('screen', {screen:s}); }
 function back(){ const p = S.hist.pop(); if(!p) return; S.screen = p; S.notice = null; S.toast = null; render('back'); }
 function toast(text, warn=false, ms=3200){ S.toast = {text, warn}; render(); clearTimeout(toastT); toastT = setTimeout(()=>{ S.toast = null; const t = app.querySelector('.w-toast'); if(t) t.remove(); }, ms); }
@@ -749,16 +889,34 @@ function updLoader(){
 
 /* ---------- tour swipe ---------- */
 function bindStage(){
-  const st = $('#stage'); if(!st) return;
+  const st = $('#stage'), tr = $('#track'); if(!st || !tr) return;
   let x0 = null, dx = 0;
-  const img = st.querySelector('img');
-  st.onpointerdown = e => { x0 = e.clientX; dx = 0; st.setPointerCapture(e.pointerId); img.style.transition = 'none'; };
-  st.onpointermove = e => { if(x0===null) return; const z = screenZoom(); dx = (e.clientX - x0) / z; img.style.transform = `translateX(${dx*0.6}px)`; img.style.opacity = 1 - Math.min(.5, Math.abs(dx)/500); };
-  st.onpointerup = e => { if(x0===null) return; x0 = null; img.style.transition = ''; img.style.transform = ''; img.style.opacity = '';
-    if(dx < -40) tourTo(S.tour+1); else if(dx > 40) tourTo(S.tour-1); else if(Math.abs(dx) < 6) tourTo(S.tour+1); };
-  st.onpointercancel = () => { x0 = null; img.style.transition = ''; img.style.transform = ''; img.style.opacity = ''; };
+  const base = () => -S.tour*374;
+  st.onpointerdown = e => { x0 = e.clientX; dx = 0; st.setPointerCapture(e.pointerId); tr.style.transition = 'none'; tourAuto(true); };
+  st.onpointermove = e => { if(x0===null) return; dx = (e.clientX - x0) / screenZoom(); tr.style.transform = `translateX(${base()+dx}px)`; };
+  const end = () => { if(x0===null) return; x0 = null; tr.style.transition = '';
+    if(dx < -40) tourTo(S.tour+1); else if(dx > 40) tourTo(S.tour-1); else if(Math.abs(dx) < 6) tourTo(S.tour+1); else tr.style.transform = `translateX(${base()}px)`; };
+  st.onpointerup = end; st.onpointercancel = end;
 }
-function tourTo(i){ i = Math.max(0, Math.min(TOUR.length-1, i)); if(i===S.tour) return; const dir = i > S.tour ? 'in' : 'back'; S.tour = i; render(); const im = $('#stage img'); if(im) im.animate([{transform:`translateX(${dir==='in'?36:-36}px)`, opacity:0},{transform:'none', opacity:1}], {duration:280, easing:'cubic-bezier(.2,.8,.2,1)'}); ptrack('tour_card', {i}); }
+let tourT = null;
+function tourAuto(reset){
+  clearInterval(tourT); tourT = null;
+  if(S.screen!=='tour' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tourT = setInterval(() => { if(S.screen!=='tour' || S.sheet){ return; } if(S.tour >= TOUR.length-1){ clearInterval(tourT); return; } tourTo(S.tour+1, true); }, reset ? 6000 : 4200);
+}
+function tourTo(i, auto){
+  i = Math.max(0, Math.min(TOUR.length-1, i));
+  const tr = $('#track'), tx = $('#ttxt');
+  if(i===S.tour){ if(tr){ tr.style.transition=''; tr.style.transform = `translateX(${-S.tour*374}px)`; } return; }
+  S.tour = i;
+  if(!tr){ render(); return; }
+  tr.style.transition = ''; tr.style.transform = `translateX(${-i*374}px)`;
+  if(tx){ tx.style.opacity = 0; setTimeout(() => { tx.innerHTML = TOUR[i].txt; tx.style.opacity = 1; }, 300); }
+  document.querySelectorAll('.w-dots button').forEach((d,k) => d.setAttribute('aria-current', k===i));
+  const st = $('#stage'); if(st) st.setAttribute('aria-label', `App tour, card ${i+1} of ${TOUR.length}`);
+  if(!auto) tourAuto(true);
+  ptrack('tour_card', {i});
+}
 function screenZoom(){ const r = screen.getBoundingClientRect(); return r.width / screen.offsetWidth || 1; }
 
 /* ---------- actions ---------- */
@@ -811,7 +969,26 @@ app.addEventListener('click', e=>{
     case 'report': go('rtype'); break;
     case 'rtype': if(v!=='access'){ NOT_IN(RTYPES.find(r=>r.k===v).t); return; } S.rep.type = v; go('constraint'); break;
     case 'constraint': S.rep.c = v; render(); setTimeout(()=>go('photo'), 180); break;
-    case 'photo': S.photo = true; S.notice = null; render(); break;
+    case 'photo': S.sys = v==='take' ? 'camera' : 'gallery'; render(); ptrack('photo_source', {v}); break;
+    case 'gallery': S.sys = 'gallery'; render(); break;
+    case 'shoot': { const f = $('#flash'); if(f){ f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); } setTimeout(() => { S.sys = 'review'; render(); }, 260); break; }
+    case 'retake': S.sys = 'camera'; render(); break;
+    case 'usephoto': S.photo = CAM_BG; S.sys = null; S.notice = null; render(); break;
+    case 'gpick': S.photo = PHOTOS[+v].bg; S.sys = null; S.notice = null; render(); break;
+    case 'sysclose': S.sys = null; render(); break;
+    case 'menu': S.sheet = 'menu'; render(); break;
+    case 'mi': S.sheet = null;
+      if(v==='home'){ if(S.setupDone && S.screen!=='home'){ S.hist=[]; S.screen='home'; render('back'); } else render(); }
+      else if(v==='map'){ S.hist=[]; S.screen='map'; render('in'); }
+      else if(v==='reports'){ go('reports'); }
+      else if(v==='em'){ go('emergency'); }
+      else if(v==='privacy'){ S.sheet='privacy'; render(); }
+      else { render(); NOT_IN({ops:'Operations', prep:'Preparedness projects', events:'Events and trainings', settings:'Help and settings'}[v] || 'This'); }
+      break;
+    case 'emergency': go('emergency'); break;
+    case 'emc': S.em.c = v; render(); break;
+    case 'emtog': S.em.on = !S.em.on; render(); break;
+    case 'emsave': back(); toast(S.em.on ? `Emergency mode is on for ${esc(S.em.c)}.` : 'Emergency mode is off.', false, 2600); ptrack('emergency_mode', {on:S.em.on}); break;
     case 'rmphoto': S.photo = false; render(); break;
     case 'next': if(v==='photo'){ if(!S.photo){ S.notice='photo'; render(); return; } go('location'); } else if(v==='location'){ go('pass'); } break;
     case 'drop': { if(e.target.closest('.w-loccard')) return; const m = $('#map'), r = m.getBoundingClientRect(); S.pin = {x:Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)), y:Math.max(10,Math.min(70,(e.clientY-r.top)/r.height*100))}; render(); break; }
