@@ -365,18 +365,20 @@ body.bare .island,body.bare .homebar{display:none}
 .w-rtile.avail .tag{position:absolute;top:8px;right:8px;font-size:11px;line-height:16px;font-weight:600;color:#fff;background:var(--brand);border-radius:99px;padding:2px 8px}
 .w-rtile.na{opacity:.38}
 .w-dock{flex:none;position:relative;z-index:2;margin-top:-28px;padding:28px 16px 12px;background:linear-gradient(rgba(246,246,246,0),var(--bg-subtle) 45%)}
-.w-drawer{position:absolute;top:0;bottom:0;left:0;width:84%;z-index:21;background:var(--brand);color:#fff;display:flex;flex-direction:column;animation:drw .3s var(--ease-out);box-shadow:4px 0 24px rgba(0,0,0,.25)}
+.w-drawer{position:absolute;top:0;bottom:0;left:0;width:95%;z-index:21;background:var(--brand);color:#fff;display:flex;flex-direction:column;animation:drw .3s var(--ease-out);box-shadow:4px 0 24px rgba(0,0,0,.25)}
 @keyframes drw{from{transform:translateX(-100%)}to{transform:none}}
-.w-drawer .dtop{display:flex;align-items:center;justify-content:space-between;padding:20px 12px 16px 20px}
+.w-drawer .dtop{display:flex;justify-content:flex-end;padding:12px 12px 0}
 .w-drawer .dtop .logo{height:34px}
 .w-drawer .x{width:40px;height:40px;display:grid;place-items:center}
-.w-drawer .x img,.w-drawer .it img{filter:brightness(0) invert(1)}
+.w-drawer .x img{filter:brightness(0) invert(1)}
+.w-drawer .grp{padding:12px 0;}
+.w-drawer .grp+.grp{border-top:0}
 .w-drawer .who{margin:0 16px 8px;padding:12px;border-radius:8px;background:rgba(255,255,255,.12);font-size:13px;line-height:18px}
 .w-drawer .who b{display:block;font-size:15px;line-height:22px}
-.w-drawer nav{flex:1;overflow:auto;padding:4px 8px;scrollbar-width:none}
-.w-drawer .it{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 12px;border-radius:8px;font-size:15px;color:#fff;text-align:left}
+.w-drawer nav{flex:1;overflow:auto;padding:0 8px 16px;scrollbar-width:none}
+.w-drawer .it{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 16px;border-radius:8px;font-size:18px;line-height:26px;color:#fff;text-align:left}
 .w-drawer .it:active,.w-drawer .it.on{background:rgba(255,255,255,.16)}
-.w-drawer .it img{width:22px;height:22px}
+.w-drawer .it img{width:24px;height:24px}
 .w-drawer .it .em{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.2)}
 .w-drawer .sep{height:1px;background:rgba(255,255,255,.2);margin:8px 12px}
 .w-drawer .ver{padding:12px 20px 20px;font-size:12px;opacity:.7}
@@ -459,6 +461,19 @@ body.bare .island,body.bare .homebar{display:none}
 .w-llrow .w-input{padding:0 12px}
 .w-llrow label>span:first-child{display:block;font-size:12px;line-height:16px;color:var(--text-secondary);margin-bottom:4px}
 .w-llerr{min-height:18px;font-size:12px;line-height:16px;color:var(--brand);margin:6px 0 4px}
+
+.w-eminfo{display:flex;gap:10px;align-items:flex-start;background:#FFEDEB;border:1px solid #F2B8B1;border-radius:8px;padding:12px 14px}
+.w-eminfo svg{flex:none;margin-top:2px}
+.w-eminfo p{margin:0;font-size:15px;line-height:22px;color:var(--text-primary)}
+.w-emh{margin:0;font-weight:600;font-size:15px;color:var(--text-primary)}
+.w-ems{margin:2px 0 0;font-size:13px;color:var(--text-secondary)}
+.w-emsel{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 14px;background:#fff;border:1px solid var(--text-secondary);border-radius:8px;font-size:15px;color:var(--text-primary);text-align:left}
+.w-sw b{position:absolute;top:0;bottom:0;display:flex;align-items:center;font-size:13px;font-weight:600;color:#fff;left:9px}
+.w-sw[aria-checked="false"] b{left:auto;right:8px;color:#555}
+.w-sw{width:60px}
+.w-sw[aria-checked="true"]::after{transform:translateX(30px)}
+.w-sw[aria-checked="true"]{background:#2DAA5F}
+.w-emtog{background:none;padding:0 2px;font-weight:400}
 </style>
 </head>
 <body>
@@ -606,7 +621,7 @@ const OLD_REPORTS = [
   {id:'r3', c:'landslide', date:'2023-01-31', time:'19:01', st:'unsent'},
   {id:'r4', c:'landslide', date:'2023-01-31', time:'19:01', st:'error'}
 ];
-const EMS = ['Sudan','Haiti','Ukraine','Mozambique','Yemen'];
+const EMS = ['South Sudan','Sudan','Haiti','Ukraine','Mozambique','Yemen'];
 const CAM_BG = 'url(img/ss.webp) 45% center/cover no-repeat';
 const PHOTOS = [
   {d:'Today', bg:'url(img/ss.webp) 30% 70%/260% no-repeat'},{d:'Today', bg:'url(img/so.webp) center 80%/cover no-repeat'},{d:'Today', bg:'url(img/ss.webp) center/cover no-repeat'},
@@ -630,7 +645,7 @@ function fresh(sc){
   return { scenario:sc, tier:seed.tier, screen:seed.screen, hist:[], loadMs:seed.loadMs||16000, drop:!!seed.drop, autoBack:!!seed.autoBack,
     agreed:false, nudge:false, loading:false, pct:0, done:false, paused:false, tour:0,
     country:null, n1:'files', follow:new Set(), more:false, q:'', n2:'sync', setupDone:false,
-    online:false, rep:newRep(), photo:false, pin:{x:50,y:46}, desc:'', reports:OLD_REPORTS.map(r=>({...r})), notice:null, sheet:null, sys:null, em:{on:false, c:'Sudan'} };
+    online:false, rep:newRep(), photo:false, pin:{x:50,y:46}, desc:'', reports:OLD_REPORTS.map(r=>({...r})), notice:null, sheet:null, sys:null, em:{on:false, c:'South Sudan'} };
 }
 const newRep = () => ({type:null, c:null, pass:null});
 
@@ -815,14 +830,13 @@ function vReports(){
 
 function vEmergency(){
   const on = S.em.on;
-  return `<div class="w-view ${anim}">${sb()}${hd('Emergency mode',{back:true})}
+  return `<div class="w-view ${anim}">${sb()}${hd('Emergency mode',{back:true})}${on ? `<div class="w-ban em"><img src="${IC('target')}" alt="">Emergency mode</div>` : ''}
     <div class="w-body"><div class="w-em">
-      <div class="w-emcard"><div class="bar"><img src="${IC('target')}" alt="">Mission mode</div><p>The selected emergency becomes your landing page. You receive only its notifications and file downloads.</p></div>
-      <p class="w-emlbl">Emergency</p>
-      <div class="w-emlist" role="radiogroup" aria-label="Emergency">${EMS.map(c => `<button class="w-emrow" role="radio" aria-checked="${S.em.c===c}" data-act="emc" data-v="${c}"><span>${c}</span><span class="r"></span></button>`).join('')}</div>
-      <button class="w-emtog" data-act="emtog" role="switch" aria-checked="${on}">Emergency mode<span class="w-sw" aria-checked="${on}"></span></button>
-    </div></div>
-    <div class="w-dock"><button class="w-btn pri" data-act="emsave">Save</button></div>${tabs('home')}</div>`;
+      <div class="w-eminfo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E9B4AE"/><rect x="11" y="10" width="2" height="7" rx="1" fill="#fff"/><circle cx="12" cy="7" r="1.3" fill="#fff"/></svg><p>Emergency mode will only show you content related to your selected operation. You can switch back to Global mode through the menu.</p></div>
+      <div><p class="w-emh">Select operation</p><p class="w-ems">You can only select one</p></div>
+      <button class="w-emsel" data-act="emop" aria-haspopup="dialog"><span>${esc(S.em.c)}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#232323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="w-emtog" data-act="emtog" role="switch" aria-checked="${on}">Emergency Mode<span class="w-sw" aria-checked="${on}"><b>${on?'On':'Off'}</b></span></button>
+    </div></div>${tabs('home')}</div>`;
 }
 function sysHtml(){
   if(S.sys==='camera' || S.sys==='review'){
@@ -853,16 +867,12 @@ function sheetHtml(){
     <div class="scroll" role="radiogroup" aria-label="Country">${COUNTRIES.map(c => `<button class="w-crow" role="radio" aria-checked="${S.country===c.k}" data-act="country" data-v="${c.k}"><img src="${countryImg(c)}" alt=""><span class="tx">${c.k}<small>${c.note}</small></span><span class="tick"></span></button>`).join('')}</div>`;
   if(S.sheet==='privacy') inner = `<h3>Privacy Policy</h3><p class="sp">Sample text for the prototype</p><div class="body"><p>The app stores the data you download and the reports you create on this phone, so they work offline.</p><p>Reports are sent to the Logistics Cluster only when you submit them and the phone has a connection.</p></div><div class="btns"><button class="w-btn pri" data-act="closesheet">Got it</button></div>`;
   if(S.sheet==='menu'){
-    const I = [['home','tab-home','Home'],['map','tab-pin','Current map'],['ops','operation','Operations'],['prep','preparedness','Preparedness projects'],['reports','edit','My reports'],['em','target','Emergency mode'],['events','tab-cal','Events and trainings']];
+    const G = [[['em','emergency','Emergency mode']],[['profile','profile','User profile'],['reports','send','My reports'],['requests','cube','My service requests']],[['stories','story','Stories'],['about','lc','About the Logistics Cluster'],['contacts','contact','Logistics Cluster contacts']],[['settings','settings','Settings'],['new','new','What is new'],['app','app','About the app']],[['privacy','privacy','Privacy policy']]];
     return `<div class="w-dim" data-act="closesheet"></div><aside class="w-drawer" role="dialog" aria-modal="true" aria-label="Menu">
-      <div class="dtop"><img class="logo" src="${IC('logo')}" alt="Logistics Cluster"><button class="x" data-act="closesheet" aria-label="Close menu"><img src="${IC('close')}" alt="" width="24" height="24"></button></div>
-      <div class="who"><b>Field officer</b>Signed in · offline data ready</div>
-      <nav>${I.map(([k,i,t]) => `<button class="it ${S.screen==='home'&&k==='home'?'on':''}" data-act="mi" data-v="${k}"><img src="${IC(i)}" alt="">${t}${k==='em' && S.em.on ? `<span class="em">${esc(S.em.c)}</span>` : ''}</button>`).join('')}
-        <div class="sep"></div>
-        <button class="it" data-act="mi" data-v="privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacy Policy</button>
-        <button class="it" data-act="mi" data-v="settings"><img src="${IC('question')}" alt="">Help and settings</button></nav>
-      <p class="ver">Logistics Cluster · version 3.2</p></aside>`;
+      <div class="dtop"><button class="x" data-act="closesheet" aria-label="Close menu"><img src="${IC('close')}" alt="" width="24" height="24"></button></div>
+      <nav>${G.map(g => `<div class="grp">${g.map(([k,i,t]) => `<button class="it" data-act="mi" data-v="${k}"><img src="${IC('m-'+i)}" alt="">${t}${k==='em' && S.em.on ? `<span class="em">On</span>` : ''}</button>`).join('')}</div>`).join('')}</nav></aside>`;
   }
+  if(S.sheet==='emop') inner = `<h3>Select operation</h3><p class="sp">You can only select one</p><div class="scroll" role="radiogroup" aria-label="Operation">${EMS.map(c => `<button class="w-emrow" role="radio" aria-checked="${S.em.c===c}" data-act="emc" data-v="${c}"><span>${c}</span><span class="r"></span></button>`).join('')}</div>`;
   if(S.sheet==='coords'){ const ll = S.manual || pinToLL(); inner = `<h3>Enter coordinates</h3><p class="sp">Decimal degrees. North latitude, west longitude.</p>
     <div class="w-llrow"><label><span>Latitude °N</span><span class="w-input"><input id="lat" inputmode="decimal" value="${ll.lat.toFixed(3)}" aria-label="Latitude"></span></label><label><span>Longitude °W</span><span class="w-input"><input id="lng" inputmode="decimal" value="${ll.lng.toFixed(3)}" aria-label="Longitude"></span></label></div>
     <p class="w-llerr" id="llerr" role="alert"></p>
@@ -1010,12 +1020,12 @@ app.addEventListener('click', e=>{
       else if(v==='reports'){ go('reports'); }
       else if(v==='em'){ go('emergency'); }
       else if(v==='privacy'){ S.sheet='privacy'; render(); }
-      else { render(); NOT_IN({ops:'Operations', prep:'Preparedness projects', events:'Events and trainings', settings:'Help and settings'}[v] || 'This'); }
+      else { render(); NOT_IN({profile:'User profile', requests:'Service requests', stories:'Stories', about:'About the Logistics Cluster', contacts:'Contacts', settings:'Settings', new:'What is new', app:'About the app'}[v] || 'This'); }
       break;
     case 'emergency': go('emergency'); break;
-    case 'emc': S.em.c = v; render(); break;
-    case 'emtog': S.em.on = !S.em.on; render(); break;
-    case 'emsave': back(); toast(S.em.on ? `Emergency mode is on for ${esc(S.em.c)}.` : 'Emergency mode is off.', false, 2600); ptrack('emergency_mode', {on:S.em.on}); break;
+    case 'emop': S.sheet = 'emop'; render(); break;
+    case 'emc': S.em.c = v; S.sheet = null; render(); if(S.em.on) toast(`Emergency mode now follows ${esc(v)}.`, false, 2400); break;
+    case 'emtog': S.em.on = !S.em.on; render(); toast(S.em.on ? `Emergency mode is on for ${esc(S.em.c)}.` : 'Back to Global mode.', false, 2400); ptrack('emergency_mode', {on:S.em.on}); break;
     case 'rmphoto': S.photo = false; render(); break;
     case 'next': if(v==='photo'){ if(!S.photo){ S.notice='photo'; render(); return; } go('location'); } else if(v==='location'){ go('pass'); } break;
     case 'drop': { if(e.target.closest('.w-loccard')) return; const m = $('#map'), r = m.getBoundingClientRect(); S.pin = {x:Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)), y:Math.max(10,Math.min(70,(e.clientY-r.top)/r.height*100))}; S.locMode = 'map'; S.manual = null; render(); break; }
