@@ -401,6 +401,10 @@ body.bare .island,body.bare .homebar{display:none}
 .w-ready .okl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600}
 .w-ready .w-btn{min-height:54px;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .w-tour.rdy .w-pp{display:none}
+
+.w-tour .txt{margin-top:28px}
+.w-tour .w-dots{margin-top:32px}
+.w-tour .w-load{bottom:28px}
 .w-tour.rdy .txt{margin-top:16px}
 .w-tour.rdy .w-dots{margin-top:20px}
 .w-tour .track{position:absolute;top:0;left:0;height:360px;display:flex;gap:16px;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
@@ -444,6 +448,17 @@ body.bare .island,body.bare .homebar{display:none}
 .a-pick .g button{aspect-ratio:1;background:#ddd center/cover no-repeat;display:block}
 .a-pick .g button:active{opacity:.7}
 .a-pick .note{font-size:12px;line-height:16px;color:#44474e;text-align:center;padding:14px 24px 4px}
+
+.w-loccard .src{font-size:12px;line-height:16px;color:var(--text-secondary);margin:0 0 2px}
+.w-loccard .ll{margin:0 0 8px}
+.w-localt{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px}
+.w-localt button{display:flex;align-items:center;gap:6px;color:var(--brand);font-weight:600;font-size:14px;line-height:20px;padding:4px 0}
+.w-maphint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(35,35,35,.88);color:#fff;font-size:13px;line-height:18px;padding:8px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:fade .25s}
+.w-llrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.w-llrow label{min-width:0}
+.w-llrow .w-input{padding:0 12px}
+.w-llrow label>span:first-child{display:block;font-size:12px;line-height:16px;color:var(--text-secondary);margin-bottom:4px}
+.w-llerr{min-height:18px;font-size:12px;line-height:16px;color:var(--brand);margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -660,7 +675,6 @@ function vTour(){
     <div class="stage" id="stage" aria-roledescription="carousel" aria-label="App tour, card ${S.tour+1} of ${TOUR.length}"><div class="track" id="track" style="transform:translateX(${-S.tour*374}px)">${TOUR.map(t=>`<img src="img/${t.img}.webp" alt="" width="358" height="360" draggable="false">`).join('')}</div></div>
     <p class="txt" id="ttxt">${c.txt}</p>
     <div class="w-dots" role="tablist">${TOUR.map((_,i)=>`<button role="tab" data-act="dot" data-v="${i}" aria-current="${i===S.tour}" aria-label="Card ${i+1}"></button>`).join('')}</div>
-    <button class="w-pp" data-act="privacy">Privacy Policy</button>
     ${loaderHtml()}
   </div>`;
 }
@@ -757,10 +771,16 @@ function vPhoto(){
       <div class="w-bottom"><button class="w-btn pri" data-act="next" data-v="photo" aria-disabled="${!S.photo}">Next step</button></div>
     </div>${tabs('pin')}</div>`;
 }
+const pinToLL = () => ({lat:(18.62 - (S.pin.y-46)*0.012), lng:(72.29 + (S.pin.x-50)*0.011)});
 function vLocation(){
+  const m = S.locMode || 'gps', ll = m==='manual' && S.manual ? S.manual : pinToLL();
+  const src = m==='gps' ? 'Your current location · GPS ±12 m' : m==='map' ? 'Picked on the map · tap again to adjust' : 'Entered manually';
   return `<div class="w-view ${anim}">${sb()}${hd('Location',{back:true,close:true})}
-    <div class="w-map" id="map" data-act="drop" aria-label="Offline map. Tap to move the pin"><span class="w-acc" style="left:${S.pin.x}%;top:${S.pin.y}%"></span><img class="w-pin" src="${IC('pin')}" alt="" style="left:${S.pin.x}%;top:${S.pin.y}%">
-      <div class="w-loccard"><p><b>${(18.62 - (S.pin.y-46)*0.012).toFixed(3)}° N, ${(72.29 + (S.pin.x-50)*0.011).toFixed(3)}° W</b>GPS ±12 m · offline map tiles, 250 MB cached. Tap the map to move the pin.</p><button class="w-btn pri" data-act="next" data-v="location">Confirm location</button></div>
+    <div class="w-map" id="map" data-act="drop" aria-label="Offline map. Tap to place the pin">${m==='gps' ? `<span class="w-acc" style="left:${S.pin.x}%;top:${S.pin.y}%"></span>` : ''}<img class="w-pin" src="${IC('pin')}" alt="" style="left:${S.pin.x}%;top:${S.pin.y}%">
+      ${m==='map' ? `<div class="w-maphint">Tap the map where the problem is</div>` : ''}
+      <div class="w-loccard"><p class="src">${src}</p><p class="ll"><b>${ll.lat.toFixed(3)}° N, ${ll.lng.toFixed(3)}° W</b></p>
+        <div class="w-localt">${m==='gps' ? '' : `<button data-act="locgps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Use GPS</button>`}${m==='map' ? '' : `<button data-act="locmap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2" fill="currentColor"/></svg>Pick on map</button>`}${m==='manual' ? '' : `<button data-act="locman"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16v4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Enter coordinates</button>`}</div>
+        <button class="w-btn pri" data-act="next" data-v="location">Confirm location</button></div>
     </div>${tabs('pin')}</div>`;
 }
 function vPass(){
@@ -840,6 +860,10 @@ function sheetHtml(){
         <button class="it" data-act="mi" data-v="settings"><img src="${IC('question')}" alt="">Help and settings</button></nav>
       <p class="ver">Logistics Cluster · version 3.2</p></aside>`;
   }
+  if(S.sheet==='coords'){ const ll = S.manual || pinToLL(); inner = `<h3>Enter coordinates</h3><p class="sp">Decimal degrees. North latitude, west longitude.</p>
+    <div class="w-llrow"><label><span>Latitude °N</span><span class="w-input"><input id="lat" inputmode="decimal" value="${ll.lat.toFixed(3)}" aria-label="Latitude"></span></label><label><span>Longitude °W</span><span class="w-input"><input id="lng" inputmode="decimal" value="${ll.lng.toFixed(3)}" aria-label="Longitude"></span></label></div>
+    <p class="w-llerr" id="llerr" role="alert"></p>
+    <div class="btns"><button class="w-btn pri" data-act="locsave">Use these coordinates</button><button class="w-btn" style="color:var(--text-secondary)" data-act="closesheet">Cancel</button></div>`; }
   if(S.sheet==='cancel') inner = `<h3>Leave this report?</h3><p class="sp">Nothing is lost if you save it as a draft. You can finish it later from Reports.</p><div class="btns"><button class="w-btn pri" data-act="savedraft">Save as draft</button><button class="w-btn sec" data-act="discard">Discard report</button><button class="w-btn" style="color:var(--text-secondary)" data-act="closesheet">Keep editing</button></div>`;
   return `<div class="w-dim" data-act="closesheet"></div><div class="w-sheet" role="dialog" aria-modal="true"><span class="grab"></span>${inner}</div>`;
 }
@@ -991,7 +1015,13 @@ app.addEventListener('click', e=>{
     case 'emsave': back(); toast(S.em.on ? `Emergency mode is on for ${esc(S.em.c)}.` : 'Emergency mode is off.', false, 2600); ptrack('emergency_mode', {on:S.em.on}); break;
     case 'rmphoto': S.photo = false; render(); break;
     case 'next': if(v==='photo'){ if(!S.photo){ S.notice='photo'; render(); return; } go('location'); } else if(v==='location'){ go('pass'); } break;
-    case 'drop': { if(e.target.closest('.w-loccard')) return; const m = $('#map'), r = m.getBoundingClientRect(); S.pin = {x:Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)), y:Math.max(10,Math.min(70,(e.clientY-r.top)/r.height*100))}; render(); break; }
+    case 'drop': { if(e.target.closest('.w-loccard')) return; const m = $('#map'), r = m.getBoundingClientRect(); S.pin = {x:Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)), y:Math.max(10,Math.min(70,(e.clientY-r.top)/r.height*100))}; S.locMode = 'map'; S.manual = null; render(); break; }
+    case 'locmap': S.locMode = 'map'; S.manual = null; render(); break;
+    case 'locgps': S.locMode = 'gps'; S.manual = null; S.pin = {x:50, y:46}; render(); break;
+    case 'locman': S.sheet = 'coords'; render(); setTimeout(()=>{ const i = $('#lat'); if(i) i.focus(); }, 320); break;
+    case 'locsave': { const la = parseFloat(($('#lat')||{}).value), lo = parseFloat(($('#lng')||{}).value);
+      if(!(la>=-90 && la<=90 && lo>=-180 && lo<=180)){ const h = $('#llerr'); if(h) h.textContent = 'Use decimal degrees, for example 18.540 and 72.410.'; return; }
+      S.manual = {lat:la, lng:lo}; S.locMode = 'manual'; S.pin = {x:Math.max(6,Math.min(94, 50 + (lo-72.29)/0.011)), y:Math.max(10,Math.min(70, 46 - (la-18.62)/0.012))}; S.sheet = null; render(); break; }
     case 'pass': S.rep.pass = v; render(); setTimeout(()=>go('desc'), 180); break;
     case 'submit': submitReport(); break;
     case 'sendall': sendAll(); break;
