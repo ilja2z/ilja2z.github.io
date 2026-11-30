@@ -262,7 +262,8 @@
 /* Hero background: glow sized to the hero; on desktop, roman marks count I, II, III, IV toward a moving cursor */
 (function(){
   var fx=document.querySelector('.hfx'), hero=document.querySelector('.hero'); if(!fx||!hero) return;
-  function size(){ fx.style.setProperty('--hfx-h',(hero.offsetTop+hero.offsetHeight+80)+'px'); }
+  var line=document.querySelector('.hero .clients')||hero;
+  function size(){ var m=fx.parentNode.getBoundingClientRect(), l=line.getBoundingClientRect(); fx.style.setProperty('--hfx-h',Math.round((line===hero?l.bottom:l.top)-m.top)+'px'); }
   size(); addEventListener('resize',size); addEventListener('load',size);
   var c=fx.querySelector('.hfx-marks'); if(!c||!c.getContext) return;
   var desk=matchMedia('(min-width:900px) and (hover:hover)'), still=matchMedia('(prefers-reduced-motion: reduce)');
