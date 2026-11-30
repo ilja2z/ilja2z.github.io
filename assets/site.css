@@ -538,14 +538,15 @@ main{position:relative}
 .rot[data-anim="flip"] i b.f{animation:flip .5s cubic-bezier(.3,.6,.3,1) calc(var(--k) * 60ms) both}
 @keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg);opacity:.3}55%{transform:rotateX(-90deg);opacity:.3}100%{transform:rotateX(0)}}
 
-/* headline word: thin wave. The word narrows to a hairline and disappears; the next one surfaces as a hairline,
-   widens and swells in weight like the name in the hero, then settles to its normal thin cut */
-.rot[data-anim="thin"] i{opacity:0;transform-origin:50% 60%}
+/* headline word: thin wave. Only the stroke changes: the word thins to a one-pixel hairline and dissolves into the
+   background, then the next word surfaces as a hairline and fills back to its normal weight. A stroke in the background
+   colour eats into the letters, which is how it gets thinner than the font's lightest cut. Nothing moves or turns. */
+.rot[data-anim="thin"] i{opacity:0;-webkit-text-stroke:0 var(--surface)}
 .rot[data-anim="thin"] i.in{opacity:1}
-.rot[data-anim="thin"] i.in.go{animation:thin-in 1.15s cubic-bezier(.33,0,.2,1) .45s both}
-.rot[data-anim="thin"] i.out{animation:thin-out .6s cubic-bezier(.55,0,.75,.3) both}
-@keyframes thin-out{0%{opacity:1;transform:scaleX(1);font-weight:200;filter:none}100%{opacity:0;transform:scaleX(.02);font-weight:200;filter:blur(1px)}}
-@keyframes thin-in{0%{opacity:0;transform:scaleX(.02) translateY(.12em);font-weight:200}25%{opacity:1}60%{transform:scaleX(1.04) translateY(0);font-weight:520}100%{opacity:1;transform:none;font-weight:200}}
+.rot[data-anim="thin"] i.in.go{animation:thin-in 1.3s cubic-bezier(.33,0,.25,1) .8s both}
+.rot[data-anim="thin"] i.out{animation:thin-out 1s cubic-bezier(.45,0,.55,1) both}
+@keyframes thin-out{0%{opacity:1;-webkit-text-stroke-width:0}65%{opacity:1;-webkit-text-stroke-width:.042em}100%{opacity:0;-webkit-text-stroke-width:.05em}}
+@keyframes thin-in{0%{opacity:0;-webkit-text-stroke-width:.05em}30%{opacity:1;-webkit-text-stroke-width:.042em}100%{opacity:1;-webkit-text-stroke-width:0}}
 /* headline word: soft glitch. A slow, eased glitch: colour layers drift apart in slices, the old word dissolves, the new one locks in */
 .rot[data-anim="softglitch"] i{position:relative;opacity:0}
 .rot[data-anim="softglitch"] i.in{opacity:1}
