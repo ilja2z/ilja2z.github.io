@@ -320,10 +320,10 @@
     fit(cur); busy=false; if(m==='morph') morphPlace(WORDS[cur]); }
   /* morph: one span per letter, shared letters glide to their new place, the rest fall away or drop in */
   function pos(s){ var xs=[], acc=''; for(var k=0;k<s.length;k++){ xs.push(widthOf(acc)); acc+=s[k]; } return xs; }
-  function morphPlace(s){ var el=w.querySelector('i'); el.innerHTML=''; pos(s).forEach(function(x,k){ var b=document.createElement('b'); b.textContent=s[k]; b.style.transform='translate('+x+'px,0)'; el.appendChild(b); }); }
-  function morph(a,bw){ busy=true; var el=w.querySelector('i'), olds=[].slice.call(el.children), pa=pos(a), pb=pos(bw), used={}, keep=[];
+  function morphPlace(s){ var el=w.querySelector('i'); el.innerHTML='<span class="gh">'+s+'</span>'; pos(s).forEach(function(x,k){ var b=document.createElement('b'); b.textContent=s[k]; b.style.transform='translate('+x+'px,0)'; el.appendChild(b); }); }
+  function morph(a,bw){ busy=true; var el=w.querySelector('i'), olds=[].slice.call(el.querySelectorAll('b')), pa=pos(a), pb=pos(bw), used={}, keep=[];
     for(var k=0;k<bw.length;k++){ var hit=-1; for(var q=0;q<a.length;q++){ if(!used[q]&&a[q]===bw[k]){ hit=q; break; } } if(hit>-1){ used[hit]=1; keep[k]=olds[hit]; } }
-    olds.forEach(function(o,q){ if(!used[q]){ o.style.transitionDelay=(q*30)+'ms'; o.style.transform='translate('+pa[q]+'px,.7em) rotate('+(q%2?8:-8)+'deg)'; o.style.opacity=0; } });
+    el.querySelector('.gh').textContent=bw; olds.forEach(function(o,q){ if(!used[q]){ o.style.transitionDelay=(q*30)+'ms'; o.style.transform='translate('+pa[q]+'px,.7em) rotate('+(q%2?8:-8)+'deg)'; o.style.opacity=0; } });
     for(var k2=0;k2<bw.length;k2++){ (function(k){ var b=keep[k];
       if(b){ b.style.transitionDelay='60ms'; b.style.transform='translate('+pb[k]+'px,0)'; }
       else { b=document.createElement('b'); b.textContent=bw[k]; b.style.opacity=0; b.style.transform='translate('+pb[k]+'px,-.7em)'; el.appendChild(b);
