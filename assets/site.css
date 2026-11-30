@@ -471,7 +471,9 @@ main{position:relative}
   /* external links: the arrow draws itself out of the box */
   ul.wr-list a[target="_blank"]:hover .wr-ic svg{transform:none}
   ul.wr-list a[target="_blank"] .wr-ic path[pathLength]{stroke-dasharray:1}
-  ul.wr-list a[target="_blank"]:hover .wr-ic path[pathLength],ul.wr-list a[target="_blank"]:focus-visible .wr-ic path[pathLength]{animation:draw .6s cubic-bezier(.4,0,.2,1) both}
+  ul.wr-list a[target="_blank"]:hover .ex-a,ul.wr-list a[target="_blank"]:focus-visible .ex-a{animation:draw .45s cubic-bezier(.4,0,.2,1) both}
+  ul.wr-list a[target="_blank"]:hover .ex-h,ul.wr-list a[target="_blank"]:focus-visible .ex-h{animation:draw-h .7s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw-h{0%,45%{stroke-dasharray:0 1;stroke-dashoffset:-.5;opacity:0}46%{opacity:1;stroke-dasharray:0 1;stroke-dashoffset:-.5}100%{stroke-dasharray:1 0;stroke-dashoffset:0}}
   /* download: the arrow draws itself and drops into the tray */
   .btn .dl-a{stroke-dasharray:1}
   .btn[download]:hover .dl-a,.btn[download]:focus-visible .dl-a{animation:dl 1.3s cubic-bezier(.4,0,.2,1) infinite}
@@ -485,14 +487,31 @@ main{position:relative}
 /* case titles link to the case */
 .case-title a{color:inherit;text-decoration:none;transition:color .15s}
 .case-title a:hover{color:var(--accent)}
-/* quote card: thin progress line under the active face while it rotates */
+/* quote card: a ring fills around the active face like a clock */
 .lq-face{position:relative}
-.lq-face::after{content:"";position:absolute;left:18%;right:18%;bottom:-7px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;opacity:0}
-.lead-quote.lq-run .lq-face.on::after{opacity:.8;animation:lq-prog 6.5s linear forwards}
-@keyframes lq-prog{to{transform:scaleX(1)}}
-/* contact headline: rotating word */
-.contact h2 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.05em;line-height:1;transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap}
-.contact h2 .rot i{grid-area:1/1;font-style:normal;justify-self:start;transform:translateY(-105%);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.contact h2 .rot i.in{transform:none;opacity:1}
-.contact h2 .rot i.out{transform:translateY(105%);opacity:0}
-@media (prefers-reduced-motion:reduce){.contact h2 .rot i{transition:none}}
+.lq-ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;transform:rotate(-90deg)}
+.lq-ring circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .4s}
+.lq-face.on .lq-ring circle{stroke-dashoffset:0;opacity:1}
+.lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
+.lead-quote.lq-run .lq-face.on .lq-ring circle{animation:lq-ring 6.5s linear forwards}
+.lead-quote.lq-run:hover .lq-face.on .lq-ring circle,.lead-quote.lq-run:focus-within .lq-face.on .lq-ring circle,.lead-quote.lq-hidden .lq-ring circle{animation-play-state:paused}
+@keyframes lq-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
+/* contact headline: rotating word (style set by data-anim) */
+.contact h2 .rot{display:inline-grid;vertical-align:bottom;height:1.08em;line-height:1;transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.contact h2 .rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:200;letter-spacing:-.02em;pointer-events:none}
+.contact h2 .rot i{grid-area:1/1;font-style:normal;justify-self:start}
+.contact h2 .rot i b{font-weight:inherit;display:inline-block}
+.rot[data-anim="slide"]{overflow:hidden}
+.rot[data-anim="slide"] i{transform:translateY(-105%);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.rot[data-anim="slide"] i.in{transform:none;opacity:1}
+.rot[data-anim="slide"] i.out{transform:translateY(105%);opacity:0}
+.rot[data-anim="blur"] i{opacity:0;filter:blur(10px);transform:scale(.96);transition:opacity .8s ease,filter .8s ease,transform .8s ease}
+.rot[data-anim="blur"] i.in{opacity:1;filter:none;transform:none}
+.rot[data-anim="letters"]{overflow:hidden}
+.rot[data-anim="letters"] i b{transform:translateY(-110%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 45ms),opacity .4s calc(var(--k) * 45ms)}
+.rot[data-anim="letters"] i.in b{transform:none;opacity:1}
+.rot[data-anim="letters"] i.out b{transform:translateY(110%);opacity:0}
+.rot[data-anim="goo"].melting{filter:url(#melt)}
+.rot[data-anim="goo"] i{will-change:filter,opacity}
+@media (prefers-reduced-motion:reduce){.contact h2 .rot i,.contact h2 .rot i b{transition:none}}
