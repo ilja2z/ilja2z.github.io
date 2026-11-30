@@ -226,3 +226,10 @@
   if(role) role.addEventListener('mouseenter',shine);
   if(news) news.addEventListener('mouseenter',pulse);
 })();
+
+/* Logo ticker: constant speed whatever the number of logos */
+(function(){
+  var t=document.querySelector('.ticker .track'); if(!t) return;
+  function set(){ var half=t.scrollWidth/2; if(half>0) t.style.setProperty('--dur',(half/16).toFixed(1)+'s'); }
+  set(); window.addEventListener('load',set); window.addEventListener('resize',set);
+})();
