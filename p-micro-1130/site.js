@@ -351,7 +351,7 @@
     if(m==='flip') return flip(WORDS[prev],WORDS[cur]);
     var is=w.querySelectorAll('i'), p=is[prev], n=is[cur];
     p.classList.remove('in','go'); p.classList.add('out'); n.classList.remove('out'); void n.offsetWidth; n.classList.add('in','go');
-    setTimeout(function(){ p.classList.remove('out'); },m==='softglitch'?1700:1300); }
+    setTimeout(function(){ p.classList.remove('out'); },m==='softglitch'?1700:m==='thin'?1100:1300); }
   function goo(p,n){ busy=true; var A=w.querySelector('.ga'), B=w.querySelector('.gb'), t0=0, D=1050;
     A.textContent=WORDS[p]; B.textContent=WORDS[n]; w.classList.add('melting');
     function look(el,f){ el.style.filter=f>=1?'none':'blur('+Math.min(8/Math.max(f,.0001)-8,60).toFixed(2)+'px)'; el.style.opacity=Math.pow(Math.max(f,0),.4).toFixed(3); }
