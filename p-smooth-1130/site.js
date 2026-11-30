@@ -227,28 +227,34 @@
   if(news) news.addEventListener('mouseenter',pulse);
 })();
 
-/* Logo ticker: auto motion by transform, swipe by native scroll, endless both ways */
+/* Logo ticker: one transform drives both auto motion and drag, wraps endlessly */
 (function(){
   var tk=document.querySelector('.ticker'), t=tk&&tk.querySelector('.track'); if(!t) return;
-  var SPEED=16, COPIES=5, W=0, tx=0, last=0, user=false, hover=false, ignore=false, idleT=0;
+  var SPEED=16, FRICTION=0.94, W=0, x=0, v=0, last=0, hover=false, drag=null, moved=0;
   var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canHover=window.matchMedia&&window.matchMedia('(hover: hover)').matches;
-  var dup=[].slice.call(t.querySelectorAll('.dup'));
-  for(var c=2;c<COPIES;c++){ dup.forEach(function(li){ t.appendChild(li.cloneNode(true)); }); }
-  function setScroll(v){ ignore=true; tk.scrollLeft=v; requestAnimationFrame(function(){ ignore=false; }); }
-  function measure(){ W=t.scrollWidth/COPIES; }
-  function recenter(){ if(!W) return; var s=tk.scrollLeft, k=Math.round((s-2*W)/W); if(k) setScroll(s-k*W); }
-  function fold(){ if(user||!tx) { user=true; return; } user=true; var v=tk.scrollLeft+tx; tx=0; t.style.transform='translate3d(0,0,0)'; setScroll(v); }
-  function idle(){ clearTimeout(idleT); idleT=setTimeout(function(){ recenter(); user=false; }, 900); }
-  tk.addEventListener('scroll', function(){ if(ignore) return; fold(); idle(); }, {passive:true});
-  tk.addEventListener('touchstart', function(){ fold(); clearTimeout(idleT); }, {passive:true});
-  tk.addEventListener('touchend', idle, {passive:true});
-  if(canHover){ tk.addEventListener('wheel', function(){ fold(); idle(); }, {passive:true}); tk.addEventListener('mouseenter', function(){ hover=true; }); tk.addEventListener('mouseleave', function(){ hover=false; }); }
+  function measure(){ W=t.scrollWidth/2; }
+  function paint(){ if(!W) return; x=((x%W)+W)%W; t.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'; }
+  function frame(ts){ var dt=last?Math.min(ts-last,64)/1000:0; last=ts;
+    if(!drag){
+      if(Math.abs(v)>0.02){ x+=v*dt*60; v*=Math.pow(FRICTION,dt*60); }
+      else { v=0; if(!still&&!hover) x+=SPEED*dt; }
+    }
+    paint(); requestAnimationFrame(frame); }
+  tk.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse'&&e.button!==0) return;
+    drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,lx:e.clientX,lt:performance.now(),on:false}; v=0; moved=0; });
+  tk.addEventListener('pointermove', function(e){ if(!drag||e.pointerId!==drag.id) return;
+    var dx=e.clientX-drag.lx, now=performance.now();
+    if(!drag.on){ if(Math.abs(e.clientX-drag.x0)<6) return; if(Math.abs(e.clientY-drag.y0)>Math.abs(e.clientX-drag.x0)){ drag=null; return; }
+      drag.on=true; try{ tk.setPointerCapture(e.pointerId); }catch(_){} }
+    x-=dx; moved+=Math.abs(dx); var dtm=Math.max(now-drag.lt,1); v=-dx/dtm*16.7; drag.lx=e.clientX; drag.lt=now; });
+  function end(e){ if(!drag||e.pointerId!==drag.id) return; if(performance.now()-drag.lt>80) v=0; drag=null; }
+  tk.addEventListener('pointerup', end); tk.addEventListener('pointercancel', end);
+  tk.addEventListener('click', function(e){ if(moved>6){ e.preventDefault(); e.stopPropagation(); } moved=0; }, true);
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){ tk.addEventListener('mouseenter', function(){ hover=true; }); tk.addEventListener('mouseleave', function(){ hover=false; }); }
   tk.addEventListener('focusin', function(){ hover=true; }); tk.addEventListener('focusout', function(){ hover=false; });
-  function frame(ts){ var dt=last?Math.min(ts-last,100)/1000:0; last=ts;
-    if(W&&!still&&!user&&!hover){ tx+=SPEED*dt; if(tx>=W) tx-=W; t.style.transform='translate3d('+(-tx).toFixed(2)+'px,0,0)'; }
-    requestAnimationFrame(frame); }
-  function init(){ measure(); if(W) setScroll(2*W); }
-  init(); window.addEventListener('load', init); window.addEventListener('resize', function(){ measure(); recenter(); });
+  tk.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  tk.addEventListener('wheel', function(e){ var dx=e.deltaX||(e.shiftKey?e.deltaY:0); if(!dx||Math.abs(dx)<Math.abs(e.deltaY)&&!e.shiftKey) return;
+    e.preventDefault(); v=0; x+=dx*(e.deltaMode===1?16:1); }, {passive:false});
+  measure(); window.addEventListener('load', measure); window.addEventListener('resize', measure);
   requestAnimationFrame(frame);
 })();
