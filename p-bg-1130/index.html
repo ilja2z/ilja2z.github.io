@@ -646,7 +646,7 @@
 
 <script src="/assets/site.js?v=1796067733"></script>
 <div class="fxpick" role="group" aria-label="Background variant"><b>Hero background · test</b>
-<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="ad">L · Glow + marks (A+D)</button><span class="gpick" style="width:100%;display:flex;gap:6px;justify-content:flex-end;align-items:center"><span style="color:#8FA89D;font-weight:500">L marks:</span><button data-g="dot">· Dots</button><button data-g="plus">+ Plus</button><button data-g="spark">✦ Sparkles</button><button data-g="mix">+ → ✦ Mix</button><button data-g="token">[ ] Tokens</button></span><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="drift">J · Glow drifts after cursor</button><button data-v="north">K · Northern lights</button><button data-v="combo">F · Glow + grid</button></div>
+<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="ad">L · Glow + marks (A+D)</button><span class="gpick" style="width:100%;display:flex;gap:6px;justify-content:flex-end;align-items:center"><span style="color:#8FA89D;font-weight:500">L marks:</span><button data-g="dot">· Dots</button><button data-g="plus">+ Plus</button><button data-g="spark">✦ Sparkles</button><button data-g="mix">+ → ✦ Mix</button><button data-g="token">[ ] Tokens</button><button data-g="iv">IV letters</button><button data-g="ivtile">IV tiles</button><button data-g="roman">I → IV count</button></span><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="drift">J · Glow drifts after cursor</button><button data-v="north">K · Northern lights</button><button data-v="combo">F · Glow + grid</button></div>
 <div class="badge">Preview · not published</div>
 <script>
 (function(){
@@ -661,7 +661,7 @@
   set((location.hash||'#glow').slice(1));
   var gb=[].slice.call(document.querySelectorAll('.fxpick [data-g]'));
   function setG(g){ fx.dataset.g=g; gb.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.g===g); }); }
-  gb.forEach(function(b){ b.addEventListener('click', function(){ setG(b.dataset.g); }); }); setG('mix');
+  gb.forEach(function(b){ b.addEventListener('click', function(){ setG(b.dataset.g); }); }); setG('roman');
 
   /* D: dot grid lit by a soft spotlight that follows the cursor */
   var c=fx.querySelector('.fx-dots'), x=c.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2), W=0,H=0, mx=0.75,my=0.3, tx=0.75,ty=0.3, t0=performance.now();
@@ -723,6 +723,13 @@
       if(g==='dot'){ x.fillStyle=col; x.beginPath(); x.arc(px,py,1+k*.45,0,6.283); x.fill(); return; }
       if(g==='plus'||(g==='mix'&&k<.55)){ var r=2.5+k*1.5; x.strokeStyle=col; x.lineWidth=1; x.beginPath(); x.moveTo(px-r,py); x.lineTo(px+r,py); x.moveTo(px,py-r); x.lineTo(px,py+r); x.stroke(); return; }
       if(g==='spark'||g==='mix'){ var R=g==='mix'?2.5+k*5:2.2+k*3, q=R*.22; x.fillStyle=col; x.beginPath(); x.moveTo(px,py-R); x.quadraticCurveTo(px+q,py-q,px+R,py); x.quadraticCurveTo(px+q,py+q,px,py+R); x.quadraticCurveTo(px-q,py+q,px-R,py); x.quadraticCurveTo(px-q,py-q,px,py-R); x.fill(); return; }
+      if(g==='iv'){ var fs=8+k*4; x.fillStyle=col; x.font='700 '+fs.toFixed(1)+'px Arial,Helvetica,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('IV',px,py); return; }
+      if(g==='ivtile'){ var z=7+k*7, rr=z*.24; x.beginPath(); if(x.roundRect) x.roundRect(px-z/2,py-z/2,z,z,rr); else x.rect(px-z/2,py-z/2,z,z);
+        if(k<.35){ x.strokeStyle=col; x.lineWidth=1; x.stroke(); } else { x.fillStyle='rgba(28,74,58,'+Math.min(1,a*4).toFixed(3)+')'; x.fill(); x.fillStyle='rgba(82,224,161,'+Math.min(1,a*2.6).toFixed(3)+')'; x.font='700 '+(z*.5).toFixed(1)+'px Arial,Helvetica,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('IV',px,py+z*.04); } return; }
+      if(g==='roman'){ var h=7+k*2, sx=2.6, n=k<.18?1:k<.42?2:k<.68?3:4; x.strokeStyle=col; x.lineWidth=1.2; x.lineCap='round'; x.beginPath();
+        if(n<4){ var w0=(n-1)*sx; for(var j=0;j<n;j++){ var lx=px-w0/2+j*sx; x.moveTo(lx,py-h/2); x.lineTo(lx,py+h/2); } }
+        else { var lx2=px-3.2; x.moveTo(lx2,py-h/2); x.lineTo(lx2,py+h/2); x.moveTo(px-.8,py-h/2); x.lineTo(px+1.6,py+h/2); x.lineTo(px+4,py-h/2); }
+        x.stroke(); return; }
       if(g==='token'){ var t=3+k*1.5; x.strokeStyle=col; x.lineWidth=1; x.beginPath(); x.moveTo(px-t*.4,py-t); x.lineTo(px-t,py-t); x.lineTo(px-t,py+t); x.lineTo(px-t*.4,py+t); x.moveTo(px+t*.4,py-t); x.lineTo(px+t,py-t); x.lineTo(px+t,py+t); x.lineTo(px+t*.4,py+t); x.stroke(); } }
     requestAnimationFrame(tick);
   })();
