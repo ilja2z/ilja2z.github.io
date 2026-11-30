@@ -175,21 +175,34 @@
   window.addEventListener('resize',update); update();
 })();
 
-// leadership card: click a face to read their quote
+// leadership card: faces switch the quote; it also rotates by itself every 6.5 s until someone clicks
 (function(){
   var faces=[].slice.call(document.querySelectorAll('.lq-face')); if(!faces.length) return;
-  faces.forEach(function(b,i){
-    b.addEventListener('click',function(){
-      faces.forEach(function(f,j){
-        var on=j===i, item=document.getElementById(f.getAttribute('aria-controls'));
-        f.classList.toggle('on',on); f.setAttribute('aria-pressed',on?'true':'false');
-        item.classList.toggle('on',on);
-        if(on) item.removeAttribute('aria-hidden'); else item.setAttribute('aria-hidden','true');
-        var a=item.querySelector('a'); if(a){ if(on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex','-1'); }
-      });
-      if(window.track) window.track('quote_switch',{person:b.getAttribute('aria-label').replace('Quote from ','')});
+  var cur=0, timer=0, held=false, stopped=false, inView=false, card=faces[0].closest('.lead-quote')||faces[0].parentNode;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){
+    cur=i;
+    faces.forEach(function(f,j){
+      var on=j===i, item=document.getElementById(f.getAttribute('aria-controls'));
+      f.classList.toggle('on',on); f.setAttribute('aria-pressed',on?'true':'false');
+      item.classList.toggle('on',on);
+      if(on) item.removeAttribute('aria-hidden'); else item.setAttribute('aria-hidden','true');
+      var a=item.querySelector('a'); if(a){ if(on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex','-1'); }
     });
+  }
+  function schedule(){ clearTimeout(timer); card.classList.remove('lq-run'); if(stopped||held||!inView||rm||document.hidden) return;
+    void card.offsetWidth; card.classList.add('lq-run');
+    timer=setTimeout(function(){ show((cur+1)%faces.length); schedule(); },6500); }
+  faces.forEach(function(b,i){
+    b.addEventListener('click',function(){ stopped=true; clearTimeout(timer); card.classList.remove('lq-run'); show(i);
+      if(window.track) window.track('quote_switch',{person:b.getAttribute('aria-label').replace('Quote from ','')}); });
   });
+  card.addEventListener('mouseenter',function(){ held=true; schedule(); });
+  card.addEventListener('mouseleave',function(){ held=false; schedule(); });
+  card.addEventListener('focusin',function(){ held=true; schedule(); });
+  card.addEventListener('focusout',function(){ held=false; schedule(); });
+  document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView=e[0].isIntersecting; schedule(); },{threshold:.4}).observe(card);
 })();
 
 /* IV logo: flip to the photo a few times, slowly; hover also flips */
@@ -212,7 +225,7 @@
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(t); flip(false); } else if(!rm&&shown<max){ clearTimeout(t); t=setTimeout(cycle,6000); } });
 })();
 
-// hero: one shine on the role and two pulses on NEW, on load and again on hover
+// hero: two pulses on NEW, on load and again on hover
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function player(el,cls){
@@ -221,9 +234,8 @@
     return function(){ if(el.classList.contains(cls)) return; void el.offsetWidth; el.classList.add(cls); };
   }
   var role=document.querySelector('.hero h1 .role'), news=document.querySelector('.hero-news');
-  var shine=player(role,'shine'), pulse=player(news&&news.querySelector('.new'),'pulse');
-  setTimeout(pulse,800); setTimeout(shine,1400);
-  if(role) role.addEventListener('mouseenter',shine);
+  var pulse=player(news&&news.querySelector('.new'),'pulse');
+  setTimeout(pulse,800);
   if(news) news.addEventListener('mouseenter',pulse);
 })();
 
@@ -288,4 +300,33 @@
       var m=xx<=a0?.25:xx>=a1?1:.25+.75*((xx-a0)/(a1-a0)), k=(1-d/R)*act, a=(.03+k*k*.22)*m; if(a<.008) continue;
       mark(xx,yy,k,a); } } }
   requestAnimationFrame(tick);
+})();
+
+/* Contact headline: "lead" slides to "build" and "boost", one word every 2.6 s */
+(function(){
+  var w=document.querySelector('.contact h2 .rot'); if(!w) return;
+  var words=[].slice.call(w.querySelectorAll('i')), cur=0, inView=false, t=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function fit(){ w.style.width=words[cur].offsetWidth+'px'; }
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+  function step(){ var prev=words[cur]; cur=(cur+1)%words.length; var next=words[cur];
+    prev.classList.remove('in'); prev.classList.add('out'); next.classList.remove('out'); next.classList.add('in'); fit();
+    setTimeout(function(){ prev.classList.remove('out'); },700); }
+  function run(){ clearInterval(t); if(inView&&!document.hidden) t=setInterval(step,2600); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView=e[0].isIntersecting; run(); }).observe(w); else { inView=true; run(); }
+  document.addEventListener('visibilitychange',run);
+})();
+
+/* Case numbers count up once when they come into view (desktop and mobile) */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.case .kpi b')); if(!els.length||!('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el){ var src=el.textContent, parts=src.split(/(\d+(?:\.\d+)?)/), t0=0, D=1100;
+    el.style.minWidth=el.offsetWidth+'px';
+    function f(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/D,1), e=1-Math.pow(1-p,3);
+      el.textContent=parts.map(function(s,i){ if(i%2===0) return s; var n=parseFloat(s), dec=(s.split('.')[1]||'').length; return (n*e).toFixed(dec); }).join('');
+      if(p<1) requestAnimationFrame(f); else { el.textContent=src; el.style.minWidth=''; } }
+    requestAnimationFrame(f); }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); run(e.target); } }); },{threshold:.6});
+  els.forEach(function(el){ io.observe(el); });
 })();
