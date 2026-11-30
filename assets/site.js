@@ -258,3 +258,33 @@
   measure(); window.addEventListener('load', measure); window.addEventListener('resize', measure);
   requestAnimationFrame(frame);
 })();
+
+/* Hero background: glow sized to the hero; on desktop, roman marks count I, II, III, IV toward a moving cursor */
+(function(){
+  var fx=document.querySelector('.hfx'), hero=document.querySelector('.hero'); if(!fx||!hero) return;
+  function size(){ fx.style.setProperty('--hfx-h',(hero.offsetTop+hero.offsetHeight+80)+'px'); }
+  size(); addEventListener('resize',size); addEventListener('load',size);
+  var c=fx.querySelector('.hfx-marks'); if(!c||!c.getContext) return;
+  var desk=matchMedia('(min-width:900px) and (hover:hover)'), still=matchMedia('(prefers-reduced-motion: reduce)');
+  var x=c.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2), W=0,H=0, mx=-999,my=-999,tx=-999,ty=-999, act=0, last=0, visible=true, dirty=false;
+  function rs(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); dirty=true; }
+  rs(); addEventListener('resize',rs);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(hero);
+  addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse'||!desk.matches||still.matches) return; var r=c.getBoundingClientRect(); tx=e.clientX-r.left; ty=e.clientY-r.top; if(mx<-900){mx=tx;my=ty;} last=performance.now(); },{passive:true});
+  function mark(px,py,k,a){ var h=7+k*2, sx=2.6, n=k<.3?1:k<.55?2:k<.8?3:4;
+    x.strokeStyle='rgba(82,224,161,'+a.toFixed(3)+')'; x.lineWidth=1.2; x.lineCap='round'; x.beginPath();
+    if(n<4){ var w0=(n-1)*sx; for(var j=0;j<n;j++){ var lx=px-w0/2+j*sx; x.moveTo(lx,py-h/2); x.lineTo(lx,py+h/2); } }
+    else { x.moveTo(px-3.2,py-h/2); x.lineTo(px-3.2,py+h/2); x.moveTo(px-.8,py-h/2); x.lineTo(px+1.6,py+h/2); x.lineTo(px+4,py-h/2); }
+    x.stroke(); }
+  function tick(ts){ requestAnimationFrame(tick);
+    if(!desk.matches||!visible||!W) return;
+    var moving=ts-last<120; act+=((moving?1:0)-act)*(moving?.08:.025); mx+=(tx-mx)*.08; my+=(ty-my)*.08;
+    if(!moving&&act<.004){ if(dirty){ x.clearRect(0,0,W,H); dirty=false; } return; }
+    dirty=true; x.clearRect(0,0,W,H);
+    var S=34, R=Math.max(W,H)*.22, a0=W*.5, a1=W*.72;
+    for(var yy=S/2; yy<H; yy+=S){ for(var xx=S/2; xx<W; xx+=S){
+      var d=Math.hypot(xx-mx,yy-my); if(d>R) continue;
+      var m=xx<=a0?.25:xx>=a1?1:.25+.75*((xx-a0)/(a1-a0)), k=(1-d/R)*act, a=(.03+k*k*.22)*m; if(a<.008) continue;
+      mark(xx,yy,k,a); } } }
+  requestAnimationFrame(tick);
+})();
