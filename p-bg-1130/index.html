@@ -72,6 +72,12 @@
 .fx-bokeh i{position:absolute;bottom:-160px;border-radius:50%;background:radial-gradient(circle,rgba(82,224,161,var(--a)) 0,rgba(82,224,161,0) 70%);width:var(--s);height:var(--s);left:var(--x);animation:rise var(--d) linear infinite;animation-delay:var(--dl);will-change:transform}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(var(--sw),-55vh)}88%{opacity:1}100%{transform:translate(0,-110vh);opacity:0}}
 .hfx[data-v="follow"] .fx-follow,.hfx[data-v="curtain"] .fx-curtain,.hfx[data-v="bokeh"] .fx-bokeh{opacity:1}
+/* J: calm glow that drifts after the cursor with inertia, like a cloud in liquid */
+.fx-drift i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;filter:blur(48px)}
+.fx-drift i:nth-child(1){width:1100px;height:900px;margin:-450px 0 0 -550px;background:radial-gradient(closest-side,rgba(82,224,161,.12),rgba(82,224,161,.085) 25%,rgba(82,224,161,.05) 45%,rgba(82,224,161,.022) 65%,rgba(82,224,161,.007) 82%,rgba(82,224,161,0))}
+.fx-drift i:nth-child(2){width:760px;height:620px;margin:-310px 0 0 -380px;background:radial-gradient(closest-side,rgba(40,170,140,.08),rgba(40,170,140,.05) 30%,rgba(40,170,140,.02) 60%,rgba(40,170,140,.005) 82%,rgba(40,170,140,0))}
+.hfx[data-v="drift"] .fx-drift{opacity:1}
+.fx-drift::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay}
 /* E: rings */
 .fx-rings{width:100%;height:100%}
 .fx-rings circle{fill:none;stroke:rgba(82,224,161,.22);stroke-width:1;transform-origin:820px 260px;transform-box:view-box;animation:ring 12s linear infinite;opacity:0}
@@ -102,7 +108,7 @@
 </header>
 
 <main id="main" class="fxmain">
-  <div class="hfx" id="hfx" aria-hidden="true"><div class="fx-glow"><i></i><i></i></div><div class="fx-grid"><div class="plane"></div></div><div class="fx-aurora"><i></i><i></i><i></i></div><canvas class="fx-dots"></canvas><div class="fx-follow"><i></i><i></i><i></i></div><div class="fx-curtain"><b></b><i></i><i></i></div><div class="fx-bokeh"><i style="--x:60%;--s:60px;--a:0.16;--d:27s;--dl:-4s;--sw:45px"></i><i style="--x:74%;--s:40px;--a:0.14;--d:27s;--dl:-32s;--sw:-33px"></i><i style="--x:42%;--s:40px;--a:0.16;--d:28s;--dl:-15s;--sw:-49px"></i><i style="--x:75%;--s:130px;--a:0.11;--d:44s;--dl:-7s;--sw:-32px"></i><i style="--x:80%;--s:180px;--a:0.25;--d:44s;--dl:-37s;--sw:-10px"></i><i style="--x:43%;--s:60px;--a:0.09;--d:30s;--dl:-18s;--sw:-7px"></i><i style="--x:49%;--s:180px;--a:0.11;--d:35s;--dl:-35s;--sw:44px"></i><i style="--x:83%;--s:60px;--a:0.11;--d:44s;--dl:-40s;--sw:-36px"></i><i style="--x:63%;--s:40px;--a:0.18;--d:28s;--dl:-36s;--sw:-53px"></i><i style="--x:79%;--s:60px;--a:0.16;--d:43s;--dl:-27s;--sw:39px"></i><i style="--x:60%;--s:130px;--a:0.18;--d:40s;--dl:-23s;--sw:-22px"></i><i style="--x:55%;--s:60px;--a:0.20;--d:33s;--dl:-5s;--sw:13px"></i><i style="--x:59%;--s:180px;--a:0.16;--d:36s;--dl:-46s;--sw:-3px"></i><i style="--x:58%;--s:180px;--a:0.25;--d:29s;--dl:-32s;--sw:-7px"></i></div><svg class="fx-rings" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/></g></svg></div>
+  <div class="hfx" id="hfx" aria-hidden="true"><div class="fx-glow"><i></i><i></i></div><div class="fx-grid"><div class="plane"></div></div><div class="fx-aurora"><i></i><i></i><i></i></div><canvas class="fx-dots"></canvas><div class="fx-follow"><i></i><i></i><i></i></div><div class="fx-curtain"><b></b><i></i><i></i></div><div class="fx-bokeh"><i style="--x:60%;--s:60px;--a:0.16;--d:27s;--dl:-4s;--sw:45px"></i><i style="--x:74%;--s:40px;--a:0.14;--d:27s;--dl:-32s;--sw:-33px"></i><i style="--x:42%;--s:40px;--a:0.16;--d:28s;--dl:-15s;--sw:-49px"></i><i style="--x:75%;--s:130px;--a:0.11;--d:44s;--dl:-7s;--sw:-32px"></i><i style="--x:80%;--s:180px;--a:0.25;--d:44s;--dl:-37s;--sw:-10px"></i><i style="--x:43%;--s:60px;--a:0.09;--d:30s;--dl:-18s;--sw:-7px"></i><i style="--x:49%;--s:180px;--a:0.11;--d:35s;--dl:-35s;--sw:44px"></i><i style="--x:83%;--s:60px;--a:0.11;--d:44s;--dl:-40s;--sw:-36px"></i><i style="--x:63%;--s:40px;--a:0.18;--d:28s;--dl:-36s;--sw:-53px"></i><i style="--x:79%;--s:60px;--a:0.16;--d:43s;--dl:-27s;--sw:39px"></i><i style="--x:60%;--s:130px;--a:0.18;--d:40s;--dl:-23s;--sw:-22px"></i><i style="--x:55%;--s:60px;--a:0.20;--d:33s;--dl:-5s;--sw:13px"></i><i style="--x:59%;--s:180px;--a:0.16;--d:36s;--dl:-46s;--sw:-3px"></i><i style="--x:58%;--s:180px;--a:0.25;--d:29s;--dl:-32s;--sw:-7px"></i></div><div class="fx-drift"><i></i><i></i></div><svg class="fx-rings" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/><circle cx="820" cy="260" r="80"/></g></svg></div>
   <div class="wrap hero">
     <a class="hero-news" href="/writing/ai-in-the-design-process/"><span class="new">New</span><span class="t">Workshop: AI in the design process</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     <h1><span class="first">Illia</span> <span class="last">Vostrikov</span><span class="role">Head of Design, hands-on</span></h1>
@@ -625,7 +631,7 @@
 
 <script src="/assets/site.js?v=1796067733"></script>
 <div class="fxpick" role="group" aria-label="Background variant"><b>Hero background · test</b>
-<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="combo">F · Glow + grid</button></div>
+<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="drift">J · Glow drifts after cursor</button><button data-v="combo">F · Glow + grid</button></div>
 <div class="badge">Preview · not published</div>
 <script>
 (function(){
@@ -657,6 +663,22 @@
     var tx=fm.x, ty=fm.y; if(ts-fm.seen>4000){ tx=innerWidth*(.72+.08*Math.sin(ts/5200)); ty=280+90*Math.cos(ts/6100); }
     fb.forEach(function(el,i){ var p=fp[i]; p.x+=(tx+(i-1)*120-p.x)*lag[i]; p.y+=(ty+(i-1)*70-p.y)*lag[i]; el.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0)'; }); }
   requestAnimationFrame(follow);
+  /* J: spring with low stiffness and high damping; the glow only leans toward the cursor */
+  var dl=[].slice.call(fx.querySelectorAll('.fx-drift i'));
+  var dk=[{k:.0016,d:.94,amt:.38},{k:.0028,d:.92,amt:.55}], ds=dk.map(function(){ return {x:0,y:0,vx:0,vy:0}; });
+  function home(){ return {x:fx.clientWidth*.74, y:220}; }
+  var hm=home(); ds.forEach(function(q){ q.x=hm.x; q.y=hm.y; }); addEventListener('resize',function(){ hm=home(); });
+  var lastT=0;
+  function drift(ts){ requestAnimationFrame(drift); if(fx.dataset.v!=='drift'){ lastT=0; return; }
+    var dt=lastT?Math.min((ts-lastT)/16.7,3):1; lastT=ts;
+    var idle=ts-fm.seen>3500, cx=idle?hm.x+60*Math.sin(ts/7000):fm.x, cy=idle?hm.y+40*Math.cos(ts/8300):fm.y;
+    dl.forEach(function(el,i){ var q=ds[i], c=dk[i];
+      var tx=hm.x+(cx-hm.x)*c.amt, ty=hm.y+(cy-hm.y)*c.amt;
+      q.vx=(q.vx+(tx-q.x)*c.k*dt)*Math.pow(c.d,dt); q.vy=(q.vy+(ty-q.y)*c.k*dt)*Math.pow(c.d,dt);
+      q.x+=q.vx*dt; q.y+=q.vy*dt;
+      var sp=Math.min(Math.hypot(q.vx,q.vy)/6,.18), ang=Math.atan2(q.vy,q.vx), br=1+.04*Math.sin(ts/(2400+i*900));
+      el.style.transform='translate3d('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px,0) rotate('+ang.toFixed(3)+'rad) scale('+(br*(1+sp)).toFixed(3)+','+(br*(1-sp*.6)).toFixed(3)+')'; }); }
+  requestAnimationFrame(drift);
 })();
 </script>
 </body>
