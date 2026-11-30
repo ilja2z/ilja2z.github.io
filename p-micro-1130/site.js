@@ -312,13 +312,42 @@
   function letters(s){ return s.split('').map(function(c,k){ return '<b style="--k:'+k+'">'+c+'</b>'; }).join(''); }
   function build(){ var m=w.dataset.anim||'slide';
     w.innerHTML = m==='goo' ? '<i class="ga">'+WORDS[cur]+'</i><i class="gb"></i>'
-                : m==='scramble' ? '<i class="in">'+WORDS[cur]+'</i>'
+                : (m==='scramble'||m==='type') ? '<i class="in">'+WORDS[cur]+'</i>'
+                : m==='glitch' ? '<i class="in" data-t="'+WORDS[cur]+'">'+WORDS[cur]+'</i>'
+                : m==='flip' ? '<i class="in">'+letters(WORDS[cur])+'</i>'
+                : m==='morph' ? '<i class="in"></i>'
                 : WORDS.map(function(s,k){ return '<i class="'+(k===cur?'in':'')+'">'+(m==='letters'?letters(s):s)+'</i>'; }).join('');
-    fit(cur); busy=false; }
+    fit(cur); busy=false; if(m==='morph') morphPlace(WORDS[cur]); }
+  /* morph: one span per letter, shared letters glide to their new place, the rest fall away or drop in */
+  function pos(s){ var xs=[], acc=''; for(var k=0;k<s.length;k++){ xs.push(widthOf(acc)); acc+=s[k]; } return xs; }
+  function morphPlace(s){ var el=w.querySelector('i'); el.innerHTML=''; pos(s).forEach(function(x,k){ var b=document.createElement('b'); b.textContent=s[k]; b.style.transform='translate('+x+'px,0)'; el.appendChild(b); }); }
+  function morph(a,bw){ busy=true; var el=w.querySelector('i'), olds=[].slice.call(el.children), pa=pos(a), pb=pos(bw), used={}, keep=[];
+    for(var k=0;k<bw.length;k++){ var hit=-1; for(var q=0;q<a.length;q++){ if(!used[q]&&a[q]===bw[k]){ hit=q; break; } } if(hit>-1){ used[hit]=1; keep[k]=olds[hit]; } }
+    olds.forEach(function(o,q){ if(!used[q]){ o.style.transitionDelay=(q*30)+'ms'; o.style.transform='translate('+pa[q]+'px,.7em) rotate('+(q%2?8:-8)+'deg)'; o.style.opacity=0; } });
+    for(var k2=0;k2<bw.length;k2++){ (function(k){ var b=keep[k];
+      if(b){ b.style.transitionDelay='60ms'; b.style.transform='translate('+pb[k]+'px,0)'; }
+      else { b=document.createElement('b'); b.textContent=bw[k]; b.style.opacity=0; b.style.transform='translate('+pb[k]+'px,-.7em)'; el.appendChild(b);
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.transitionDelay=(180+k*45)+'ms'; b.style.transform='translate('+pb[k]+'px,0)'; b.style.opacity=1; }); }); } })(k2); }
+    setTimeout(function(){ morphPlace(bw); busy=false; },1300); }
+  function glitch(t){ busy=true; var el=w.querySelector('i'); el.classList.remove('g'); void el.offsetWidth; el.classList.add('g');
+    setTimeout(function(){ el.textContent=t; el.setAttribute('data-t',t); },160);
+    setTimeout(function(){ el.classList.remove('g'); busy=false; },460); }
+  function typeIt(a,b){ busy=true; var el=w.querySelector('i'), s=a, i=0;
+    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else setTimeout(add,180); }
+    function add(){ if(i<b.length){ i++; el.textContent=b.slice(0,i); setTimeout(add,85); } else busy=false; }
+    del(); }
+  function flip(a,b){ busy=true; var el=w.querySelector('i'), n=Math.max(a.length,b.length);
+    el.innerHTML=letters(a.padEnd(n,' ').replace(/ /g,'\u00a0'));
+    var bs=[].slice.call(el.querySelectorAll('b')); bs.forEach(function(x,k){ x.classList.add('f'); setTimeout(function(){ x.textContent=b[k]||'\u00a0'; },k*60+225); });
+    setTimeout(function(){ el.innerHTML=letters(b); busy=false; },n*60+600); }
   w.rebuild=build; build(); addEventListener('resize',function(){ fit(cur); }); if(document.fonts) document.fonts.ready.then(function(){ fit(cur); });
   function step(){ if(busy) return; var m=w.dataset.anim||'slide', prev=cur; cur=(cur+1)%WORDS.length; fit(cur);
     if(m==='goo') return goo(prev,cur);
     if(m==='scramble') return scramble(WORDS[cur]);
+    if(m==='morph') return morph(WORDS[prev],WORDS[cur]);
+    if(m==='glitch') return glitch(WORDS[cur]);
+    if(m==='type') return typeIt(WORDS[prev],WORDS[cur]);
+    if(m==='flip') return flip(WORDS[prev],WORDS[cur]);
     var is=w.querySelectorAll('i'), p=is[prev], n=is[cur];
     p.classList.remove('in'); p.classList.add('out'); n.classList.remove('out'); n.classList.add('in');
     setTimeout(function(){ p.classList.remove('out'); },900); }
