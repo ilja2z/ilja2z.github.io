@@ -658,8 +658,8 @@
     var idle=(ts-t0)/1000; mx+=(tx-mx)*.06; my+=(ty-my)*.06;
     x.clearRect(0,0,W,H); var S=26, R=Math.max(W,H)*.28, cx=mx*W, cy=my*H;
     for(var yy=S/2; yy<H; yy+=S){ for(var xx=S/2; xx<W; xx+=S){
-      var d=Math.hypot(xx-cx,yy-cy), k=Math.max(0,1-d/R), base=0.07+0.03*Math.sin(idle*.6+xx*.01+yy*.013);
-      var a=base+k*k*.55; x.fillStyle='rgba(82,224,161,'+a.toFixed(3)+')'; x.beginPath(); x.arc(xx,yy,1+k*1.1,0,6.283); x.fill(); } } }
+      var d=Math.hypot(xx-cx,yy-cy), k=Math.max(0,1-d/R), base=0.03+0.015*Math.sin(idle*.6+xx*.01+yy*.013);
+      var a=base+k*k*.22; x.fillStyle='rgba(82,224,161,'+a.toFixed(3)+')'; x.beginPath(); x.arc(xx,yy,1+k*.5,0,6.283); x.fill(); } } }
   requestAnimationFrame(draw);
   /* G: blobs ease toward the cursor, each with its own lag; idle drift when the mouse is away */
   var fb=[].slice.call(fx.querySelectorAll('.fx-follow i')), lag=[.035,.022,.014], fp=fb.map(function(){ return {x:innerWidth*.72,y:260}; }), fm={x:innerWidth*.72,y:260,seen:0};
