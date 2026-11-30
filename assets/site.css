@@ -423,7 +423,7 @@ ul.post-links{list-style:none;padding:0;margin:0;border-top:1px solid var(--line
 
 /* Hero background (desktop: glow + I→IV marks around the cursor; mobile: glow only) */
 main{position:relative}
-.hfx{position:absolute;left:0;right:0;top:calc(-1 * var(--header-h));height:calc(var(--hfx-h,900px) + var(--header-h));pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hfx{position:absolute;left:0;right:0;top:calc(-1 * var(--header-h));height:calc(var(--hfx-h,700px) + var(--header-h));pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 .hero{position:relative;z-index:1}
 .hfx-glow{position:absolute;inset:0}
 .hfx-glow i{position:absolute;border-radius:50%;will-change:transform,opacity}
