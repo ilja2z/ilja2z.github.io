@@ -498,7 +498,7 @@ main{position:relative}
 @keyframes lq-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
 /* contact headline: rotating word (style set by data-anim) */
-.contact h2 .rot{display:inline-grid;vertical-align:bottom;height:1.08em;line-height:1;transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.contact h2 .rot{display:inline-grid;vertical-align:baseline;height:1.08em;line-height:1;transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap}
 .contact h2 .rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:200;letter-spacing:-.02em;pointer-events:none}
 .contact h2 .rot i{grid-area:1/1;font-style:normal;justify-self:start}
 .contact h2 .rot i b{font-weight:inherit;display:inline-block}
