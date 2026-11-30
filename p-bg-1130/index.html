@@ -646,19 +646,23 @@
 
 <script src="/assets/site.js?v=1796067733"></script>
 <div class="fxpick" role="group" aria-label="Background variant"><b>Hero background · test</b>
-<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="ad">L · Glow + dots (A+D)</button><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="drift">J · Glow drifts after cursor</button><button data-v="north">K · Northern lights</button><button data-v="combo">F · Glow + grid</button></div>
+<button data-v="none">0 · None</button><button data-v="glow">A · Glow</button><button data-v="grid">B · Grid tilt</button><button data-v="aurora">C · Aurora</button><button data-v="dots">D · Dot spotlight</button><button data-v="ad">L · Glow + marks (A+D)</button><span class="gpick" style="width:100%;display:flex;gap:6px;justify-content:flex-end;align-items:center"><span style="color:#8FA89D;font-weight:500">L marks:</span><button data-g="dot">· Dots</button><button data-g="plus">+ Plus</button><button data-g="spark">✦ Sparkles</button><button data-g="mix">+ → ✦ Mix</button><button data-g="token">[ ] Tokens</button></span><button data-v="rings">E · Rings</button><button data-v="follow">G · Aurora follows cursor</button><button data-v="curtain">H · Light curtains</button><button data-v="bokeh">I · Bokeh</button><button data-v="drift">J · Glow drifts after cursor</button><button data-v="north">K · Northern lights</button><button data-v="combo">F · Glow + grid</button></div>
 <div class="badge">Preview · not published</div>
 <script>
 (function(){
   var fx=document.getElementById('hfx'), hero=document.querySelector('.hero');
   function size(){ fx.style.setProperty('--hfx-h', (hero.offsetTop+hero.offsetHeight+80)+'px'); }
   size(); addEventListener('resize',size); addEventListener('load',size);
-  var btns=[].slice.call(document.querySelectorAll('.fxpick button'));
+  var btns=[].slice.call(document.querySelectorAll('.fxpick button[data-v]'));
   function set(v){ fx.dataset.v=v; btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v===v); });
     var g=fx.querySelector('.fx-grid .plane'); g.style.animation='none'; g.offsetWidth; g.style.animation='';
     try{ history.replaceState(null,'','#'+v); }catch(e){} }
   btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.v); }); });
   set((location.hash||'#glow').slice(1));
+  var gb=[].slice.call(document.querySelectorAll('.fxpick [data-g]'));
+  function setG(g){ fx.dataset.g=g; gb.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.g===g); }); }
+  gb.forEach(function(b){ b.addEventListener('click', function(){ setG(b.dataset.g); }); }); setG('mix');
+
   /* D: dot grid lit by a soft spotlight that follows the cursor */
   var c=fx.querySelector('.fx-dots'), x=c.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2), W=0,H=0, mx=0.75,my=0.3, tx=0.75,ty=0.3, t0=performance.now();
   function rs(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
@@ -709,12 +713,17 @@
       act+=(target-act)*(moving?.08:.025); mx+=(tx-mx)*.08; my+=(ty-my)*.08;
       if(!moving&&act<.004&&!dirty) return;
       dirty=false; x.clearRect(0,0,W,H);
-      var S=26, R=Math.max(W,H)*.22, a0=W*.5, a1=W*.72;
+      var S=(fx.dataset.g&&fx.dataset.g!=='dot')?34:26, R=Math.max(W,H)*.22, a0=W*.5, a1=W*.72;
       for(var yy=S/2; yy<H; yy+=S){ for(var xx=S/2; xx<W; xx+=S){
         var m=xx<=a0?.25:xx>=a1?1:.25+.75*((xx-a0)/(a1-a0));
         var d=Math.hypot(xx-mx,yy-my), k=still?0:Math.max(0,1-d/R)*act;
         var a=(.028+k*k*.2)*m; if(a<.006) continue;
-        x.fillStyle='rgba(82,224,161,'+a.toFixed(3)+')'; x.beginPath(); x.arc(xx,yy,1+k*.45,0,6.283); x.fill(); } } }
+        mark(xx,yy,k,a); } } }
+    function mark(px,py,k,a){ var g=fx.dataset.g||'dot', col='rgba(82,224,161,'+a.toFixed(3)+')';
+      if(g==='dot'){ x.fillStyle=col; x.beginPath(); x.arc(px,py,1+k*.45,0,6.283); x.fill(); return; }
+      if(g==='plus'||(g==='mix'&&k<.55)){ var r=2.5+k*1.5; x.strokeStyle=col; x.lineWidth=1; x.beginPath(); x.moveTo(px-r,py); x.lineTo(px+r,py); x.moveTo(px,py-r); x.lineTo(px,py+r); x.stroke(); return; }
+      if(g==='spark'||g==='mix'){ var R=g==='mix'?2.5+k*5:2.2+k*3, q=R*.22; x.fillStyle=col; x.beginPath(); x.moveTo(px,py-R); x.quadraticCurveTo(px+q,py-q,px+R,py); x.quadraticCurveTo(px+q,py+q,px,py+R); x.quadraticCurveTo(px-q,py+q,px-R,py); x.quadraticCurveTo(px-q,py-q,px,py-R); x.fill(); return; }
+      if(g==='token'){ var t=3+k*1.5; x.strokeStyle=col; x.lineWidth=1; x.beginPath(); x.moveTo(px-t*.4,py-t); x.lineTo(px-t,py-t); x.lineTo(px-t,py+t); x.lineTo(px-t*.4,py+t); x.moveTo(px+t*.4,py-t); x.lineTo(px+t,py-t); x.lineTo(px+t,py+t); x.lineTo(px+t*.4,py+t); x.stroke(); } }
     requestAnimationFrame(tick);
   })();
   /* K: northern lights */
