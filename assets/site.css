@@ -497,70 +497,30 @@ main{position:relative}
 .lead-quote.lq-run:hover .lq-face.on .lq-ring circle,.lead-quote.lq-run:focus-within .lq-face.on .lq-ring circle,.lead-quote.lq-hidden .lq-ring circle{animation-play-state:paused}
 @keyframes lq-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
-/* contact headline: rotating word (style set by data-anim) */
-.contact h2 .rot{display:inline-grid;vertical-align:baseline;height:1.08em;line-height:1;transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+/* contact headline: the word is erased and retyped with a caret */
+.contact h2 .rot{display:inline-block;white-space:nowrap;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.contact h2 .rot i{font-style:normal}
+.contact h2 .rot i::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.04em;vertical-align:-.04em;background:currentColor;animation:caret 1s steps(1) infinite}
 .contact h2 .rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:200;letter-spacing:-.02em;pointer-events:none}
-.contact h2 .rot i{grid-area:1/1;font-style:normal;justify-self:start}
-.contact h2 .rot i b{font-weight:inherit;display:inline-block}
-.rot[data-anim="slide"]{overflow:hidden}
-.rot[data-anim="slide"] i{transform:translateY(-105%);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.rot[data-anim="slide"] i.in{transform:none;opacity:1}
-.rot[data-anim="slide"] i.out{transform:translateY(105%);opacity:0}
-.rot[data-anim="blur"] i{opacity:0;filter:blur(10px);transform:scale(.96);transition:opacity .8s ease,filter .8s ease,transform .8s ease}
-.rot[data-anim="blur"] i.in{opacity:1;filter:none;transform:none}
-.rot[data-anim="letters"]{overflow:hidden}
-.rot[data-anim="letters"] i b{transform:translateY(-110%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 45ms),opacity .4s calc(var(--k) * 45ms)}
-.rot[data-anim="letters"] i.in b{transform:none;opacity:1}
-.rot[data-anim="letters"] i.out b{transform:translateY(110%);opacity:0}
-.rot[data-anim="goo"].melting{filter:url(#melt)}
-.rot[data-anim="goo"] i{will-change:filter,opacity}
-@media (prefers-reduced-motion:reduce){.contact h2 .rot i,.contact h2 .rot i b{transition:none}}
-
-/* headline word: morph (letters travel, fall and land) */
-.rot[data-anim="morph"] i{position:relative}
-.rot[data-anim="morph"] i .gh{visibility:hidden}
-.rot[data-anim="morph"] i b{position:absolute;left:0;top:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
-/* glitch */
-.rot[data-anim="glitch"] i{position:relative}
-.rot[data-anim="glitch"] i::before,.rot[data-anim="glitch"] i::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-.rot[data-anim="glitch"] i.g::before{opacity:.85;color:#7CF0E0;animation:gl1 .42s steps(2,end) both}
-.rot[data-anim="glitch"] i.g::after{opacity:.75;color:#B08CFF;animation:gl2 .42s steps(2,end) both}
-.rot[data-anim="glitch"] i.g{animation:gl0 .42s steps(3,end) both}
-@keyframes gl0{0%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,0)}100%{transform:none}}
-@keyframes gl1{0%{clip-path:inset(10% 0 60% 0);transform:translate(-4px,0)}25%{clip-path:inset(55% 0 15% 0);transform:translate(4px,0)}50%{clip-path:inset(30% 0 45% 0);transform:translate(-3px,0)}75%{clip-path:inset(75% 0 5% 0);transform:translate(3px,0)}100%{clip-path:inset(0 0 100% 0);opacity:0}}
-@keyframes gl2{0%{clip-path:inset(65% 0 10% 0);transform:translate(4px,0)}25%{clip-path:inset(5% 0 70% 0);transform:translate(-4px,0)}50%{clip-path:inset(40% 0 35% 0);transform:translate(3px,0)}75%{clip-path:inset(15% 0 60% 0);transform:translate(-2px,0)}100%{clip-path:inset(100% 0 0 0);opacity:0}}
-/* type: delete and retype with a caret */
-.rot[data-anim="type"] i::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.04em;vertical-align:-.04em;background:currentColor;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
-/* flip: split-flap letters */
-.rot[data-anim="flip"]{perspective:600px}
-.rot[data-anim="flip"] i b{transform-origin:50% 55%;backface-visibility:hidden}
-.rot[data-anim="flip"] i b.f{animation:flip .5s cubic-bezier(.3,.6,.3,1) calc(var(--k) * 60ms) both}
-@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg);opacity:.3}55%{transform:rotateX(-90deg);opacity:.3}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.contact h2 .rot i::after{animation:none}}
 
-/* headline word: thin wave. Only the stroke changes: the word thins to a one-pixel hairline and dissolves into the
-   background, then the next word surfaces as a hairline and fills back to its normal weight. A stroke in the background
-   colour eats into the letters, which is how it gets thinner than the font's lightest cut. Nothing moves or turns. */
-.rot[data-anim="thin"] i{opacity:0;-webkit-text-stroke:0 var(--surface)}
-.rot[data-anim="thin"] i.in{opacity:1}
-.rot[data-anim="thin"] i.in.go{animation:thin-in 1.3s cubic-bezier(.33,0,.25,1) 1s both}
-.rot[data-anim="thin"] i.out{animation:thin-out 1s cubic-bezier(.45,0,.55,1) both}
-@keyframes thin-out{0%{opacity:1;-webkit-text-stroke-width:0}65%{opacity:1;-webkit-text-stroke-width:.038em}100%{opacity:0;-webkit-text-stroke-width:.045em}}
-@keyframes thin-in{0%{opacity:0;-webkit-text-stroke-width:.045em}30%{opacity:1;-webkit-text-stroke-width:.038em}100%{opacity:1;-webkit-text-stroke-width:0}}
-/* headline word: soft glitch. A slow, eased glitch: colour layers drift apart in slices, the old word dissolves, the new one locks in */
-.rot[data-anim="softglitch"] i{position:relative;opacity:0}
-.rot[data-anim="softglitch"] i.in{opacity:1}
-.rot[data-anim="softglitch"] i::before,.rot[data-anim="softglitch"] i::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-.rot[data-anim="softglitch"] i::before{color:#7CF0E0}
-.rot[data-anim="softglitch"] i::after{color:#B08CFF}
-.rot[data-anim="softglitch"] i.out{animation:sg-out 1s cubic-bezier(.45,0,.55,1) both}
-.rot[data-anim="softglitch"] i.out::before{animation:sg-a 1s cubic-bezier(.45,0,.55,1) both}
-.rot[data-anim="softglitch"] i.out::after{animation:sg-b 1s cubic-bezier(.45,0,.55,1) both}
-.rot[data-anim="softglitch"] i.in.go{animation:sg-in 1.3s cubic-bezier(.45,0,.55,1) .35s both}
-.rot[data-anim="softglitch"] i.in.go::before{animation:sg-a 1.3s cubic-bezier(.45,0,.55,1) .35s reverse both}
-.rot[data-anim="softglitch"] i.in.go::after{animation:sg-b 1.3s cubic-bezier(.45,0,.55,1) .35s reverse both}
-@keyframes sg-out{0%{opacity:1;filter:none;transform:none}40%{opacity:.8;transform:translateX(2px)}100%{opacity:0;filter:blur(3px);transform:translateX(-4px)}}
-@keyframes sg-in{0%{opacity:0;filter:blur(3px);transform:translateX(4px)}55%{opacity:.85;filter:blur(.5px);transform:translateX(-1px)}100%{opacity:1;filter:none;transform:none}}
-@keyframes sg-a{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(0)}25%{opacity:.75;clip-path:inset(12% 0 55% 0);transform:translate(-5px,0)}55%{opacity:.6;clip-path:inset(48% 0 22% 0);transform:translate(6px,0)}80%{opacity:.35;clip-path:inset(70% 0 6% 0);transform:translate(-3px,0)}100%{opacity:0;clip-path:inset(100% 0 0 0);transform:translate(0)}}
-@keyframes sg-b{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translate(0)}30%{opacity:.65;clip-path:inset(60% 0 14% 0);transform:translate(5px,0)}60%{opacity:.5;clip-path:inset(20% 0 52% 0);transform:translate(-6px,0)}85%{opacity:.3;clip-path:inset(4% 0 74% 0);transform:translate(3px,0)}100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(0)}}
-@media (prefers-reduced-motion:reduce){.rot[data-anim="thin"] i,.rot[data-anim="softglitch"] i,.rot[data-anim="softglitch"] i::before,.rot[data-anim="softglitch"] i::after{animation:none!important}}
+/* arrows found by script: walk the way they point on hover */
+.mi-ic{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes nudge-x{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+  .mi-r:hover .mi-ic,.mi-r:focus-visible .mi-ic{animation:nudge-r .9s ease-in-out infinite}
+  .mi-l:hover .mi-ic,.mi-l:focus-visible .mi-ic{animation:nudge-l .9s ease-in-out infinite}
+  .mi-u:hover .mi-ic,.mi-u:focus-visible .mi-ic{animation:nudge-u .9s ease-in-out infinite}
+  .mi-x:hover .mi-ic,.mi-x:focus-visible .mi-ic{animation:nudge-x .9s ease-in-out infinite}
+  ul.articles a[target="_blank"] .wr-ic path[pathLength]{stroke-dasharray:1}
+  ul.articles a[target="_blank"]:hover .ex-a,ul.articles a[target="_blank"]:focus-visible .ex-a{animation:draw .45s cubic-bezier(.4,0,.2,1) both}
+  ul.articles a[target="_blank"]:hover .ex-h,ul.articles a[target="_blank"]:focus-visible .ex-h{animation:draw-h .7s cubic-bezier(.4,0,.2,1) both}
+  ul.articles a[target="_blank"]:hover .wr-ic svg{transform:none}
+}
+/* every article list: text on the left, icon centred on the right */
+ul.articles:not(.wr-list) a{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:20px;align-items:center;padding-right:4px}
+ul.articles a::after,ul.articles a:not([target="_blank"])::after{content:none}
+ul.articles .wr-t,ul.articles .wr-ic{margin-top:0;font-size:inherit;color:inherit}
+ul.articles .wr-ic svg{display:block;width:18px;height:18px;color:var(--soft);transition:color .15s}
+ul.articles a:hover .wr-ic svg{color:var(--accent)}

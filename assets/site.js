@@ -299,71 +299,21 @@
   requestAnimationFrame(tick);
 })();
 
-/* Contact headline: "lead" changes to "build" and "boost". Style comes from data-anim on .rot:
-   slide (drops in from above), blur (soft dissolve), letters (letter by letter), goo (one word melts into the next), scramble (decodes) */
+/* Contact headline: "lead" is erased and retyped as "build", then "boost", with a caret */
 (function(){
   var w=document.querySelector('.contact h2 .rot'); if(!w) return;
   var WORDS=[].slice.call(w.querySelectorAll('i')).map(function(i){ return i.textContent; });
-  var cur=0, inView=false, t=0, busy=false, HOLD=2600;
+  var cur=0, inView=false, t=0, busy=false;
+  w.innerHTML='<i class="in">'+WORDS[0]+'</i>';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var meas=document.createElement('span'); meas.className='rot-meas'; meas.setAttribute('aria-hidden','true'); w.parentNode.insertBefore(meas,w);
-  function widthOf(s){ meas.textContent=s; return meas.offsetWidth; }
-  function fit(i){ w.style.width=widthOf(WORDS[i])+'px'; }
-  function letters(s){ return s.split('').map(function(c,k){ return '<b style="--k:'+k+'">'+c+'</b>'; }).join(''); }
-  function build(){ var m=w.dataset.anim||'slide';
-    w.innerHTML = (m==='thin'||m==='softglitch') ? WORDS.map(function(s,k){ return '<i class="'+(k===cur?'in':'')+'" data-t="'+s+'">'+s+'</i>'; }).join('')
-                : m==='goo' ? '<i class="ga">'+WORDS[cur]+'</i><i class="gb"></i>'
-                : (m==='scramble'||m==='type') ? '<i class="in">'+WORDS[cur]+'</i>'
-                : m==='glitch' ? '<i class="in" data-t="'+WORDS[cur]+'">'+WORDS[cur]+'</i>'
-                : m==='flip' ? '<i class="in">'+letters(WORDS[cur])+'</i>'
-                : m==='morph' ? '<i class="in"></i>'
-                : WORDS.map(function(s,k){ return '<i class="'+(k===cur?'in':'')+'">'+(m==='letters'?letters(s):s)+'</i>'; }).join('');
-    fit(cur); busy=false; if(m==='morph') morphPlace(WORDS[cur]); }
-  /* morph: one span per letter, shared letters glide to their new place, the rest fall away or drop in */
-  function pos(s){ var xs=[], acc=''; for(var k=0;k<s.length;k++){ xs.push(widthOf(acc)); acc+=s[k]; } return xs; }
-  function morphPlace(s){ var el=w.querySelector('i'); el.innerHTML='<span class="gh">'+s+'</span>'; pos(s).forEach(function(x,k){ var b=document.createElement('b'); b.textContent=s[k]; b.style.transform='translate('+x+'px,0)'; el.appendChild(b); }); }
-  function morph(a,bw){ busy=true; var el=w.querySelector('i'), olds=[].slice.call(el.querySelectorAll('b')), pa=pos(a), pb=pos(bw), used={}, keep=[];
-    for(var k=0;k<bw.length;k++){ var hit=-1; for(var q=0;q<a.length;q++){ if(!used[q]&&a[q]===bw[k]){ hit=q; break; } } if(hit>-1){ used[hit]=1; keep[k]=olds[hit]; } }
-    el.querySelector('.gh').textContent=bw; olds.forEach(function(o,q){ if(!used[q]){ o.style.transitionDelay=(q*30)+'ms'; o.style.transform='translate('+pa[q]+'px,.7em) rotate('+(q%2?8:-8)+'deg)'; o.style.opacity=0; } });
-    for(var k2=0;k2<bw.length;k2++){ (function(k){ var b=keep[k];
-      if(b){ b.style.transitionDelay='60ms'; b.style.transform='translate('+pb[k]+'px,0)'; }
-      else { b=document.createElement('b'); b.textContent=bw[k]; b.style.opacity=0; b.style.transform='translate('+pb[k]+'px,-.7em)'; el.appendChild(b);
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.transitionDelay=(180+k*45)+'ms'; b.style.transform='translate('+pb[k]+'px,0)'; b.style.opacity=1; }); }); } })(k2); }
-    setTimeout(function(){ morphPlace(bw); busy=false; },1300); }
-  function glitch(t){ busy=true; var el=w.querySelector('i'); el.classList.remove('g'); void el.offsetWidth; el.classList.add('g');
-    setTimeout(function(){ el.textContent=t; el.setAttribute('data-t',t); },160);
-    setTimeout(function(){ el.classList.remove('g'); busy=false; },460); }
-  function typeIt(a,b){ busy=true; var el=w.querySelector('i'), s=a, i=0;
-    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else setTimeout(add,180); }
-    function add(){ if(i<b.length){ i++; el.textContent=b.slice(0,i); setTimeout(add,85); } else busy=false; }
+  var el=w.querySelector('i'), meas=document.createElement('span'); meas.className='rot-meas'; meas.setAttribute('aria-hidden','true'); w.parentNode.insertBefore(meas,w);
+  function fit(s){ meas.textContent=s; w.style.width=meas.offsetWidth+'px'; }
+  fit(WORDS[0]); addEventListener('resize',function(){ fit(WORDS[cur]); }); if(document.fonts) document.fonts.ready.then(function(){ fit(WORDS[cur]); });
+  function step(){ if(busy) return; busy=true; var a=WORDS[cur]; cur=(cur+1)%WORDS.length; var b=WORDS[cur], s=a, i=0;
+    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else { fit(b); setTimeout(add,200); } }
+    function add(){ if(i<b.length){ i++; el.textContent=b.slice(0,i); setTimeout(add,90); } else busy=false; }
     del(); }
-  function flip(a,b){ busy=true; var el=w.querySelector('i'), n=Math.max(a.length,b.length);
-    el.innerHTML=letters(a.padEnd(n,' ').replace(/ /g,'\u00a0'));
-    var bs=[].slice.call(el.querySelectorAll('b')); bs.forEach(function(x,k){ x.classList.add('f'); setTimeout(function(){ x.textContent=b[k]||'\u00a0'; },k*60+225); });
-    setTimeout(function(){ el.innerHTML=letters(b); busy=false; },n*60+600); }
-  w.rebuild=build; build(); addEventListener('resize',function(){ fit(cur); }); if(document.fonts) document.fonts.ready.then(function(){ fit(cur); });
-  function step(){ if(busy) return; var m=w.dataset.anim||'slide', prev=cur; cur=(cur+1)%WORDS.length; fit(cur);
-    if(m==='goo') return goo(prev,cur);
-    if(m==='scramble') return scramble(WORDS[cur]);
-    if(m==='morph') return morph(WORDS[prev],WORDS[cur]);
-    if(m==='glitch') return glitch(WORDS[cur]);
-    if(m==='type') return typeIt(WORDS[prev],WORDS[cur]);
-    if(m==='flip') return flip(WORDS[prev],WORDS[cur]);
-    var is=w.querySelectorAll('i'), p=is[prev], n=is[cur];
-    p.classList.remove('in','go'); p.classList.add('out'); n.classList.remove('out'); void n.offsetWidth; n.classList.add('in','go');
-    setTimeout(function(){ p.classList.remove('out'); },m==='softglitch'?1700:m==='thin'?1100:1300); }
-  function goo(p,n){ busy=true; var A=w.querySelector('.ga'), B=w.querySelector('.gb'), t0=0, D=1050;
-    A.textContent=WORDS[p]; B.textContent=WORDS[n]; w.classList.add('melting');
-    function look(el,f){ el.style.filter=f>=1?'none':'blur('+Math.min(8/Math.max(f,.0001)-8,60).toFixed(2)+'px)'; el.style.opacity=Math.pow(Math.max(f,0),.4).toFixed(3); }
-    function fr(ts){ if(!t0) t0=ts; var x=Math.min((ts-t0)/D,1), f=x*x*(3-2*x); look(A,1-f); look(B,f);
-      if(x<1) requestAnimationFrame(fr); else { A.textContent=WORDS[n]; look(A,1); B.textContent=''; B.style.opacity=0; w.classList.remove('melting'); busy=false; } }
-    requestAnimationFrame(fr); }
-  function scramble(target){ busy=true; var el=w.querySelector('i'), from=el.textContent, L=Math.max(from.length,target.length), t0=0, D=760, CH='abcdefghijklmnopqrstuvwxyz';
-    function fr(ts){ if(!t0) t0=ts; var x=Math.min((ts-t0)/D,1), out='';
-      for(var k=0;k<target.length;k++){ var at=(k+1)/target.length*.85; out+= x>=at ? target[k] : (x>at-.45 ? CH[Math.random()*26|0] : (from[k]||'')); }
-      el.textContent=out; if(x<1) requestAnimationFrame(fr); else { el.textContent=target; busy=false; } }
-    requestAnimationFrame(fr); }
-  function run(){ clearInterval(t); if(inView&&!document.hidden) t=setInterval(step,HOLD); }
+  function run(){ clearInterval(t); if(inView&&!document.hidden) t=setInterval(step,2800); }
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView=e[0].isIntersecting; run(); }).observe(w); else { inView=true; run(); }
   document.addEventListener('visibilitychange',run);
 })();
@@ -380,4 +330,21 @@
     requestAnimationFrame(f); }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); run(e.target); } }); },{threshold:.6});
   els.forEach(function(el){ io.observe(el); });
+})();
+
+/* Arrow icons on every page: find the arrows and let them walk the way they point while their link or button is hovered */
+(function(){
+  var R=/^(M5 12h14M1[23] [56]l[67] [67]-[67] [67]|M9 6l6 6-6 6|M9 18l6-6-6-6)$/, L=/^(M19 12H5M1[12] (18|19)l-[67]-[67] [67]-[67]|M15 18l-6-6 6-6)$/, U=/^M12 19V5/;
+  [].forEach.call(document.querySelectorAll('svg path'),function(p){
+    var d=(p.getAttribute('d')||'').trim(), dir=R.test(d)?'r':L.test(d)?'l':U.test(d)?'u':''; if(!dir) return;
+    var svg=p.ownerSVGElement, host=svg&&svg.closest('a,button'); if(!host) return;
+    svg.classList.add('mi-ic'); host.classList.add('mi-'+dir);
+  });
+  [].forEach.call(document.querySelectorAll('main a, footer a'),function(a){
+    var n=a.lastChild; while(n&&n.nodeType===1&&!/^(SVG|svg)$/.test(n.nodeName)&&n.lastChild) n=n.lastChild;
+    if(!n||n.nodeType!==3) return; var m=n.nodeValue.match(/^([\s\S]*?)\s*([→←↗])\s*$/); if(!m) return;
+    var sp=document.createElement('span'); sp.className='mi-ic'; sp.setAttribute('aria-hidden','true'); sp.textContent=m[2];
+    n.nodeValue=m[1]+' '; n.parentNode.insertBefore(sp,n.nextSibling);
+    a.classList.add(m[2]==='→'?'mi-r':m[2]==='←'?'mi-l':'mi-x');
+  });
 })();
