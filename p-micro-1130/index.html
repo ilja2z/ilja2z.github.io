@@ -571,10 +571,9 @@
 .qpick b{color:#52E0A1;padding:7px 6px 7px 8px;font-weight:600}.qpick button{all:unset;cursor:pointer;color:#C9DAD2;padding:7px 11px;border-radius:999px}.qpick button[aria-pressed="true"]{background:#52E0A1;color:#06130E}
 body.q-slide .lq-item{transform:translateX(28px)!important}body.q-slide .lq-item.on{transform:none!important}
 body.q-blur .lq-item{filter:blur(6px);transform:none!important}body.q-blur .lq-item.on{filter:none}body.q-blur .lq-item{transition:opacity .8s,filter .8s,visibility .8s!important}</style>
-<div class="qpick" id="qp" style="bottom:52px"><b>Quote switch:</b><button data-q="fade">Fade + rise</button><button data-q="slide">Slide</button><button data-q="blur">Blur</button></div>
-<div class="qpick" id="wp" style="bottom:96px"><b>Headline word:</b><button data-w="slide">1 · Slide</button><button data-w="letters">2 · Letters</button><button data-w="goo">3 · Goo melt</button><button data-w="blur">4 · Blur</button><button data-w="scramble">5 · Decode</button><button data-w="morph">6 · Morph</button><button data-w="glitch">7 · Glitch</button><button data-w="type">8 · Retype</button><button data-w="flip">9 · Flip board</button></div>
+<div class="qpick" id="wp" style="bottom:52px"><b>Headline word:</b><button data-w="thin">1 · Thin wave</button><button data-w="softglitch">2 · Soft glitch</button><button data-w="type">3 · Retype</button></div>
 <div class="badge">Preview · not published</div>
 <script>(function(){var bs=[].slice.call(document.querySelectorAll('#qp button'));function set(q){document.body.classList.remove('q-slide','q-blur');if(q!=='fade')document.body.classList.add('q-'+q);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.q===q)});}bs.forEach(function(b){b.onclick=function(){set(b.dataset.q)}});set('fade');
-var ws=[].slice.call(document.querySelectorAll('#wp button')),rot=document.querySelector('.contact h2 .rot');function sw(m){rot.dataset.anim=m;if(rot.rebuild)rot.rebuild();ws.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===m)});}ws.forEach(function(b){b.onclick=function(){sw(b.dataset.w)}});sw('goo');})();</script>
+var ws=[].slice.call(document.querySelectorAll('#wp button')),rot=document.querySelector('.contact h2 .rot');function sw(m){rot.dataset.anim=m;if(rot.rebuild)rot.rebuild();ws.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===m)});}ws.forEach(function(b){b.onclick=function(){sw(b.dataset.w)}});sw('thin');})();</script>
 </body>
 </html>

@@ -311,7 +311,8 @@
   function fit(i){ w.style.width=widthOf(WORDS[i])+'px'; }
   function letters(s){ return s.split('').map(function(c,k){ return '<b style="--k:'+k+'">'+c+'</b>'; }).join(''); }
   function build(){ var m=w.dataset.anim||'slide';
-    w.innerHTML = m==='goo' ? '<i class="ga">'+WORDS[cur]+'</i><i class="gb"></i>'
+    w.innerHTML = (m==='thin'||m==='softglitch') ? WORDS.map(function(s,k){ return '<i class="'+(k===cur?'in':'')+'" data-t="'+s+'">'+s+'</i>'; }).join('')
+                : m==='goo' ? '<i class="ga">'+WORDS[cur]+'</i><i class="gb"></i>'
                 : (m==='scramble'||m==='type') ? '<i class="in">'+WORDS[cur]+'</i>'
                 : m==='glitch' ? '<i class="in" data-t="'+WORDS[cur]+'">'+WORDS[cur]+'</i>'
                 : m==='flip' ? '<i class="in">'+letters(WORDS[cur])+'</i>'
@@ -349,8 +350,8 @@
     if(m==='type') return typeIt(WORDS[prev],WORDS[cur]);
     if(m==='flip') return flip(WORDS[prev],WORDS[cur]);
     var is=w.querySelectorAll('i'), p=is[prev], n=is[cur];
-    p.classList.remove('in'); p.classList.add('out'); n.classList.remove('out'); n.classList.add('in');
-    setTimeout(function(){ p.classList.remove('out'); },900); }
+    p.classList.remove('in','go'); p.classList.add('out'); n.classList.remove('out'); void n.offsetWidth; n.classList.add('in','go');
+    setTimeout(function(){ p.classList.remove('out'); },m==='softglitch'?1700:1300); }
   function goo(p,n){ busy=true; var A=w.querySelector('.ga'), B=w.querySelector('.gb'), t0=0, D=1050;
     A.textContent=WORDS[p]; B.textContent=WORDS[n]; w.classList.add('melting');
     function look(el,f){ el.style.filter=f>=1?'none':'blur('+Math.min(8/Math.max(f,.0001)-8,60).toFixed(2)+'px)'; el.style.opacity=Math.pow(Math.max(f,0),.4).toFixed(3); }

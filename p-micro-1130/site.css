@@ -537,3 +537,29 @@ main{position:relative}
 .rot[data-anim="flip"] i b{transform-origin:50% 55%;backface-visibility:hidden}
 .rot[data-anim="flip"] i b.f{animation:flip .5s cubic-bezier(.3,.6,.3,1) calc(var(--k) * 60ms) both}
 @keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg);opacity:.3}55%{transform:rotateX(-90deg);opacity:.3}100%{transform:rotateX(0)}}
+
+/* headline word: thin wave. The word narrows to a hairline and disappears; the next one surfaces as a hairline,
+   widens and swells in weight like the name in the hero, then settles to its normal thin cut */
+.rot[data-anim="thin"] i{opacity:0;transform-origin:50% 60%}
+.rot[data-anim="thin"] i.in{opacity:1}
+.rot[data-anim="thin"] i.in.go{animation:thin-in 1.15s cubic-bezier(.33,0,.2,1) .45s both}
+.rot[data-anim="thin"] i.out{animation:thin-out .6s cubic-bezier(.55,0,.75,.3) both}
+@keyframes thin-out{0%{opacity:1;transform:scaleX(1);font-weight:200;filter:none}100%{opacity:0;transform:scaleX(.02);font-weight:200;filter:blur(1px)}}
+@keyframes thin-in{0%{opacity:0;transform:scaleX(.02) translateY(.12em);font-weight:200}25%{opacity:1}60%{transform:scaleX(1.04) translateY(0);font-weight:520}100%{opacity:1;transform:none;font-weight:200}}
+/* headline word: soft glitch. A slow, eased glitch: colour layers drift apart in slices, the old word dissolves, the new one locks in */
+.rot[data-anim="softglitch"] i{position:relative;opacity:0}
+.rot[data-anim="softglitch"] i.in{opacity:1}
+.rot[data-anim="softglitch"] i::before,.rot[data-anim="softglitch"] i::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.rot[data-anim="softglitch"] i::before{color:#7CF0E0}
+.rot[data-anim="softglitch"] i::after{color:#B08CFF}
+.rot[data-anim="softglitch"] i.out{animation:sg-out 1s cubic-bezier(.45,0,.55,1) both}
+.rot[data-anim="softglitch"] i.out::before{animation:sg-a 1s cubic-bezier(.45,0,.55,1) both}
+.rot[data-anim="softglitch"] i.out::after{animation:sg-b 1s cubic-bezier(.45,0,.55,1) both}
+.rot[data-anim="softglitch"] i.in.go{animation:sg-in 1.3s cubic-bezier(.45,0,.55,1) .35s both}
+.rot[data-anim="softglitch"] i.in.go::before{animation:sg-a 1.3s cubic-bezier(.45,0,.55,1) .35s reverse both}
+.rot[data-anim="softglitch"] i.in.go::after{animation:sg-b 1.3s cubic-bezier(.45,0,.55,1) .35s reverse both}
+@keyframes sg-out{0%{opacity:1;filter:none;transform:none}40%{opacity:.8;transform:translateX(2px)}100%{opacity:0;filter:blur(3px);transform:translateX(-4px)}}
+@keyframes sg-in{0%{opacity:0;filter:blur(3px);transform:translateX(4px)}55%{opacity:.85;filter:blur(.5px);transform:translateX(-1px)}100%{opacity:1;filter:none;transform:none}}
+@keyframes sg-a{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(0)}25%{opacity:.75;clip-path:inset(12% 0 55% 0);transform:translate(-5px,0)}55%{opacity:.6;clip-path:inset(48% 0 22% 0);transform:translate(6px,0)}80%{opacity:.35;clip-path:inset(70% 0 6% 0);transform:translate(-3px,0)}100%{opacity:0;clip-path:inset(100% 0 0 0);transform:translate(0)}}
+@keyframes sg-b{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translate(0)}30%{opacity:.65;clip-path:inset(60% 0 14% 0);transform:translate(5px,0)}60%{opacity:.5;clip-path:inset(20% 0 52% 0);transform:translate(-6px,0)}85%{opacity:.3;clip-path:inset(4% 0 74% 0);transform:translate(3px,0)}100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(0)}}
+@media (prefers-reduced-motion:reduce){.rot[data-anim="thin"] i,.rot[data-anim="softglitch"] i,.rot[data-anim="softglitch"] i::before,.rot[data-anim="softglitch"] i::after{animation:none!important}}
