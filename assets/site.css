@@ -420,3 +420,20 @@ ul.post-links{list-style:none;padding:0;margin:0;border-top:1px solid var(--line
   .hero-news .new.pulse{animation:new-pulse 1.6s cubic-bezier(.22,1,.36,1) 2}
 }
 @media (max-width:640px){.ticker{--fade:44px}}
+
+/* Hero background (desktop: glow + I→IV marks around the cursor; mobile: glow only) */
+main{position:relative}
+.hfx{position:absolute;left:0;right:0;top:calc(-1 * var(--header-h));height:calc(var(--hfx-h,700px) + var(--header-h));pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.hero{position:relative;z-index:1}
+.hfx-glow{position:absolute;inset:0}
+.hfx-glow i{position:absolute;border-radius:50%;will-change:transform,opacity}
+.hfx-glow i:nth-child(1){width:1200px;height:1100px;right:-380px;top:-460px;background:radial-gradient(closest-side,rgba(82,224,161,0.1500) 0%,rgba(82,224,161,0.1455) 10%,rgba(82,224,161,0.1335) 20%,rgba(82,224,161,0.1155) 30%,rgba(82,224,161,0.0930) 40%,rgba(82,224,161,0.0705) 50%,rgba(82,224,161,0.0495) 60%,rgba(82,224,161,0.0300) 70%,rgba(82,224,161,0.0150) 80%,rgba(82,224,161,0.0053) 90%,rgba(82,224,161,0.0000) 100%);animation:g-flare 19s ease-in-out infinite}
+.hfx-glow i:nth-child(2){width:760px;height:700px;right:120px;top:60px;background:radial-gradient(closest-side,rgba(40,170,140,0.0900) 0%,rgba(40,170,140,0.0873) 10%,rgba(40,170,140,0.0801) 20%,rgba(40,170,140,0.0693) 30%,rgba(40,170,140,0.0558) 40%,rgba(40,170,140,0.0423) 50%,rgba(40,170,140,0.0297) 60%,rgba(40,170,140,0.0180) 70%,rgba(40,170,140,0.0090) 80%,rgba(40,170,140,0.0032) 90%,rgba(40,170,140,0.0000) 100%);animation:g-drift 26s ease-in-out infinite,g-flare2 23s ease-in-out infinite}
+.hfx-glow::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.035;pointer-events:none}
+.hfx-marks{position:absolute;inset:0;width:100%;height:100%}
+@keyframes g-flare{0%,100%{opacity:.45;transform:scale(.96)}16%{opacity:1;transform:scale(1.03)}34%{opacity:.6;transform:scale(1)}52%{opacity:.4;transform:scale(.97)}70%{opacity:.85;transform:scale(1.02)}84%{opacity:.55}}
+@keyframes g-flare2{0%,100%{opacity:.3}40%{opacity:.9}62%{opacity:.5}80%{opacity:1}}
+@keyframes g-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,50px)}}
+@media (max-width:899px),(hover:none){.hfx-marks{display:none}}
+@media (max-width:899px){.hfx-glow i:nth-child(1){width:640px;height:600px;right:-260px;top:-240px;animation-duration:30s}.hfx-glow i:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.hfx-glow i{animation:none}}
