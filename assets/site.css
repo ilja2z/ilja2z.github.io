@@ -498,7 +498,7 @@ main{position:relative}
 @keyframes lq-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
 /* contact headline: the word is erased and retyped with a caret */
-.contact h2 .rot{display:inline-block;white-space:nowrap;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.contact h2 .rot,.contact h2 .glue{white-space:nowrap}
 .contact h2 .rot i{font-style:normal}
 .contact h2 .rot i::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.04em;vertical-align:-.04em;background:currentColor;animation:caret 1s steps(1) infinite}
 .contact h2 .rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:200;letter-spacing:-.02em;pointer-events:none}

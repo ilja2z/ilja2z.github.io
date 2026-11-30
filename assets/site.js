@@ -299,18 +299,17 @@
   requestAnimationFrame(tick);
 })();
 
-/* Contact headline: "lead" is erased and retyped as "build", then "boost", with a caret */
+/* Contact headline: "lead" is erased and retyped as "build", then "boost", with a caret.
+   The word has no fixed width, so the rest of the line follows the caret as letters go and come, like real typing. */
 (function(){
   var w=document.querySelector('.contact h2 .rot'); if(!w) return;
   var WORDS=[].slice.call(w.querySelectorAll('i')).map(function(i){ return i.textContent; });
   var cur=0, inView=false, t=0, busy=false;
   w.innerHTML='<i class="in">'+WORDS[0]+'</i>';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var el=w.querySelector('i'), meas=document.createElement('span'); meas.className='rot-meas'; meas.setAttribute('aria-hidden','true'); w.parentNode.insertBefore(meas,w);
-  function fit(s){ meas.textContent=s; w.style.width=meas.offsetWidth+'px'; }
-  fit(WORDS[0]); addEventListener('resize',function(){ fit(WORDS[cur]); }); if(document.fonts) document.fonts.ready.then(function(){ fit(WORDS[cur]); });
+  var el=w.querySelector('i');
   function step(){ if(busy) return; busy=true; var a=WORDS[cur]; cur=(cur+1)%WORDS.length; var b=WORDS[cur], s=a, i=0;
-    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else { fit(b); setTimeout(add,200); } }
+    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else setTimeout(add,200); }
     function add(){ if(i<b.length){ i++; el.textContent=b.slice(0,i); setTimeout(add,90); } else busy=false; }
     del(); }
   function run(){ clearInterval(t); if(inView&&!document.hidden) t=setInterval(step,2800); }
