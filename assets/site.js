@@ -175,21 +175,31 @@
   window.addEventListener('resize',update); update();
 })();
 
-// leadership card: click a face to read their quote
+// leadership card: faces switch the quote. A ring fills around the active face like a clock; when it closes, the next face is up.
+// Hover or focus pauses the ring, a click picks a face and stops the rotation.
 (function(){
   var faces=[].slice.call(document.querySelectorAll('.lq-face')); if(!faces.length) return;
-  faces.forEach(function(b,i){
-    b.addEventListener('click',function(){
-      faces.forEach(function(f,j){
-        var on=j===i, item=document.getElementById(f.getAttribute('aria-controls'));
-        f.classList.toggle('on',on); f.setAttribute('aria-pressed',on?'true':'false');
-        item.classList.toggle('on',on);
-        if(on) item.removeAttribute('aria-hidden'); else item.setAttribute('aria-hidden','true');
-        var a=item.querySelector('a'); if(a){ if(on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex','-1'); }
-      });
-      if(window.track) window.track('quote_switch',{person:b.getAttribute('aria-label').replace('Quote from ','')});
+  var cur=0, stopped=false, card=faces[0].closest('.lead-quote')||faces[0].parentNode;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  faces.forEach(function(f){ f.insertAdjacentHTML('beforeend','<svg class="lq-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="1"/></svg>'); });
+  function show(i){
+    cur=i;
+    faces.forEach(function(f,j){
+      var on=j===i, item=document.getElementById(f.getAttribute('aria-controls'));
+      f.classList.toggle('on',on); f.setAttribute('aria-pressed',on?'true':'false');
+      item.classList.toggle('on',on);
+      if(on) item.removeAttribute('aria-hidden'); else item.setAttribute('aria-hidden','true');
+      var a=item.querySelector('a'); if(a){ if(on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex','-1'); }
     });
+  }
+  faces.forEach(function(b,i){
+    b.querySelector('.lq-ring circle').addEventListener('animationend',function(){ if(!stopped&&b.classList.contains('on')) show((i+1)%faces.length); });
+    b.addEventListener('click',function(){ stopped=true; card.classList.remove('lq-run'); show(i);
+      if(window.track) window.track('quote_switch',{person:b.getAttribute('aria-label').replace('Quote from ','')}); });
   });
+  function set(on){ card.classList.toggle('lq-run',on&&!stopped&&!rm); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ set(e[0].isIntersecting); },{threshold:.4}).observe(card); else set(true);
+  document.addEventListener('visibilitychange',function(){ card.classList.toggle('lq-hidden',document.hidden); });
 })();
 
 /* IV logo: flip to the photo a few times, slowly; hover also flips */
@@ -212,7 +222,7 @@
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(t); flip(false); } else if(!rm&&shown<max){ clearTimeout(t); t=setTimeout(cycle,6000); } });
 })();
 
-// hero: one shine on the role and two pulses on NEW, on load and again on hover
+// hero: two pulses on NEW, on load and again on hover
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function player(el,cls){
@@ -221,9 +231,8 @@
     return function(){ if(el.classList.contains(cls)) return; void el.offsetWidth; el.classList.add(cls); };
   }
   var role=document.querySelector('.hero h1 .role'), news=document.querySelector('.hero-news');
-  var shine=player(role,'shine'), pulse=player(news&&news.querySelector('.new'),'pulse');
-  setTimeout(pulse,800); setTimeout(shine,1400);
-  if(role) role.addEventListener('mouseenter',shine);
+  var pulse=player(news&&news.querySelector('.new'),'pulse');
+  setTimeout(pulse,800);
   if(news) news.addEventListener('mouseenter',pulse);
 })();
 
@@ -288,4 +297,54 @@
       var m=xx<=a0?.25:xx>=a1?1:.25+.75*((xx-a0)/(a1-a0)), k=(1-d/R)*act, a=(.03+k*k*.22)*m; if(a<.008) continue;
       mark(xx,yy,k,a); } } }
   requestAnimationFrame(tick);
+})();
+
+/* Contact headline: "lead" is erased and retyped as "build", then "boost", with a caret */
+(function(){
+  var w=document.querySelector('.contact h2 .rot'); if(!w) return;
+  var WORDS=[].slice.call(w.querySelectorAll('i')).map(function(i){ return i.textContent; });
+  var cur=0, inView=false, t=0, busy=false;
+  w.innerHTML='<i class="in">'+WORDS[0]+'</i>';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el=w.querySelector('i'), meas=document.createElement('span'); meas.className='rot-meas'; meas.setAttribute('aria-hidden','true'); w.parentNode.insertBefore(meas,w);
+  function fit(s){ meas.textContent=s; w.style.width=meas.offsetWidth+'px'; }
+  fit(WORDS[0]); addEventListener('resize',function(){ fit(WORDS[cur]); }); if(document.fonts) document.fonts.ready.then(function(){ fit(WORDS[cur]); });
+  function step(){ if(busy) return; busy=true; var a=WORDS[cur]; cur=(cur+1)%WORDS.length; var b=WORDS[cur], s=a, i=0;
+    function del(){ if(s.length){ s=s.slice(0,-1); el.textContent=s; setTimeout(del,55); } else { fit(b); setTimeout(add,200); } }
+    function add(){ if(i<b.length){ i++; el.textContent=b.slice(0,i); setTimeout(add,90); } else busy=false; }
+    del(); }
+  function run(){ clearInterval(t); if(inView&&!document.hidden) t=setInterval(step,2800); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ inView=e[0].isIntersecting; run(); }).observe(w); else { inView=true; run(); }
+  document.addEventListener('visibilitychange',run);
+})();
+
+/* Case numbers count up once when they come into view (desktop and mobile) */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.case .kpi b')); if(!els.length||!('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el){ var src=el.textContent, parts=src.split(/(\d+(?:\.\d+)?)/), t0=0, D=1100;
+    el.style.minWidth=el.offsetWidth+'px';
+    function f(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/D,1), e=1-Math.pow(1-p,3);
+      el.textContent=parts.map(function(s,i){ if(i%2===0) return s; var n=parseFloat(s), dec=(s.split('.')[1]||'').length; return (n*e).toFixed(dec); }).join('');
+      if(p<1) requestAnimationFrame(f); else { el.textContent=src; el.style.minWidth=''; } }
+    requestAnimationFrame(f); }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); run(e.target); } }); },{threshold:.6});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* Arrow icons on every page: find the arrows and let them walk the way they point while their link or button is hovered */
+(function(){
+  var R=/^(M5 12h14M1[23] [56]l[67] [67]-[67] [67]|M9 6l6 6-6 6|M9 18l6-6-6-6)$/, L=/^(M19 12H5M1[12] (18|19)l-[67]-[67] [67]-[67]|M15 18l-6-6 6-6)$/, U=/^M12 19V5/;
+  [].forEach.call(document.querySelectorAll('svg path'),function(p){
+    var d=(p.getAttribute('d')||'').trim(), dir=R.test(d)?'r':L.test(d)?'l':U.test(d)?'u':''; if(!dir) return;
+    var svg=p.ownerSVGElement, host=svg&&svg.closest('a,button'); if(!host) return;
+    svg.classList.add('mi-ic'); host.classList.add('mi-'+dir);
+  });
+  [].forEach.call(document.querySelectorAll('main a, footer a'),function(a){
+    var n=a.lastChild; while(n&&n.nodeType===1&&!/^(SVG|svg)$/.test(n.nodeName)&&n.lastChild) n=n.lastChild;
+    if(!n||n.nodeType!==3) return; var m=n.nodeValue.match(/^([\s\S]*?)\s*([→←↗])\s*$/); if(!m) return;
+    var sp=document.createElement('span'); sp.className='mi-ic'; sp.setAttribute('aria-hidden','true'); sp.textContent=m[2];
+    n.nodeValue=m[1]+' '; n.parentNode.insertBefore(sp,n.nextSibling);
+    a.classList.add(m[2]==='→'?'mi-r':m[2]==='←'?'mi-l':'mi-x');
+  });
 })();

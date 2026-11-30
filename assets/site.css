@@ -449,3 +449,78 @@ main{position:relative}
 @media (max-width:899px),(hover:none){.hfx-marks{display:none}}
 @media (max-width:899px){.hfx-glow i:nth-child(1){width:640px;height:600px;right:-260px;top:-240px;animation-duration:30s}.hfx-glow i:nth-child(2){display:none}}
 @media (prefers-reduced-motion:reduce){.hfx-glow i{animation:none}}
+
+/* ===== Micro-interactions ===== */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes nudge-r{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+  @keyframes nudge-l{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+  @keyframes nudge-u{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes dl{0%{transform:translateY(-5px);opacity:0;stroke-dashoffset:1}35%{opacity:1}60%{transform:translateY(0);stroke-dashoffset:0}80%{transform:translateY(2px);opacity:1}100%{transform:translateY(3px);opacity:0}}
+  /* arrows that point right walk right while hovered */
+  .btn .arr{transition:none}
+  .btn:hover .arr,.btn:focus-visible .arr,
+  .btn:not([download]):hover>svg,.btn:not([download]):focus-visible>svg,
+  .hero-news:hover svg,.hero-news:focus-visible svg,
+  .wr-feature:hover .wr-more svg,.wr-feature:focus-visible .wr-more svg,
+  .work-list a:hover .w-arrow svg,.work-list a:focus-visible .w-arrow svg,
+  ul.wr-list a:not([target="_blank"]):hover .wr-ic svg,ul.wr-list a:not([target="_blank"]):focus-visible .wr-ic svg,
+  [data-next]:hover svg,[data-lb-next]:hover svg,[data-rnext]:hover svg,[data-rnext]:focus-visible svg{animation:nudge-r .9s ease-in-out infinite;transform:none}
+  [data-prev]:hover svg,[data-lb-prev]:hover svg,[data-rprev]:hover svg,[data-rprev]:focus-visible svg{animation:nudge-l .9s ease-in-out infinite}
+  .to-top:hover svg,.to-top:focus-visible svg{animation:nudge-u .9s ease-in-out infinite}
+  /* external links: the arrow draws itself out of the box */
+  ul.wr-list a[target="_blank"]:hover .wr-ic svg{transform:none}
+  ul.wr-list a[target="_blank"] .wr-ic path[pathLength]{stroke-dasharray:1}
+  ul.wr-list a[target="_blank"]:hover .ex-a,ul.wr-list a[target="_blank"]:focus-visible .ex-a{animation:draw .45s cubic-bezier(.4,0,.2,1) both}
+  ul.wr-list a[target="_blank"]:hover .ex-h,ul.wr-list a[target="_blank"]:focus-visible .ex-h{animation:draw-h .7s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw-h{0%,45%{stroke-dasharray:0 1;stroke-dashoffset:-.5;opacity:0}46%{opacity:1;stroke-dasharray:0 1;stroke-dashoffset:-.5}100%{stroke-dasharray:1 0;stroke-dashoffset:0}}
+  /* download: the arrow draws itself and drops into the tray */
+  .btn .dl-a{stroke-dasharray:1}
+  .btn[download]:hover .dl-a,.btn[download]:focus-visible .dl-a{animation:dl 1.3s cubic-bezier(.4,0,.2,1) infinite}
+  /* accordion plus: a faint green ring on hover */
+  .acc-trigger:hover .acc-icon{border-color:rgba(82,224,161,.45);box-shadow:0 0 0 5px rgba(82,224,161,.06)}
+  .acc-icon{transition:transform .35s cubic-bezier(.4,0,.2,1),background .25s,border-color .4s,box-shadow .5s}
+  /* quote card: softer cross-fade */
+  .lq-item{transform:translateY(6px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility .7s}
+  .lq-item.on{transform:none}
+}
+/* case titles link to the case */
+.case-title a{color:inherit;text-decoration:none;transition:color .15s}
+.case-title a:hover{color:var(--accent)}
+/* quote card: a ring fills around the active face like a clock */
+.lq-face{position:relative}
+.lq-ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;transform:rotate(-90deg)}
+.lq-ring circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .4s}
+.lq-face.on .lq-ring circle{stroke-dashoffset:0;opacity:1}
+.lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
+.lead-quote.lq-run .lq-face.on .lq-ring circle{animation:lq-ring 6.5s linear forwards}
+.lead-quote.lq-run:hover .lq-face.on .lq-ring circle,.lead-quote.lq-run:focus-within .lq-face.on .lq-ring circle,.lead-quote.lq-hidden .lq-ring circle{animation-play-state:paused}
+@keyframes lq-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lead-quote.lq-run .lq-face.on{box-shadow:0 0 0 2px #142c23}
+/* contact headline: the word is erased and retyped with a caret */
+.contact h2 .rot{display:inline-block;white-space:nowrap;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.contact h2 .rot i{font-style:normal}
+.contact h2 .rot i::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.04em;vertical-align:-.04em;background:currentColor;animation:caret 1s steps(1) infinite}
+.contact h2 .rot-meas{position:absolute;visibility:hidden;white-space:nowrap;font-weight:200;letter-spacing:-.02em;pointer-events:none}
+@keyframes caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.contact h2 .rot i::after{animation:none}}
+
+/* arrows found by script: walk the way they point on hover */
+.mi-ic{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes nudge-x{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+  .mi-r:hover .mi-ic,.mi-r:focus-visible .mi-ic{animation:nudge-r .9s ease-in-out infinite}
+  .mi-l:hover .mi-ic,.mi-l:focus-visible .mi-ic{animation:nudge-l .9s ease-in-out infinite}
+  .mi-u:hover .mi-ic,.mi-u:focus-visible .mi-ic{animation:nudge-u .9s ease-in-out infinite}
+  .mi-x:hover .mi-ic,.mi-x:focus-visible .mi-ic{animation:nudge-x .9s ease-in-out infinite}
+  ul.articles a[target="_blank"] .wr-ic path[pathLength]{stroke-dasharray:1}
+  ul.articles a[target="_blank"]:hover .ex-a,ul.articles a[target="_blank"]:focus-visible .ex-a{animation:draw .45s cubic-bezier(.4,0,.2,1) both}
+  ul.articles a[target="_blank"]:hover .ex-h,ul.articles a[target="_blank"]:focus-visible .ex-h{animation:draw-h .7s cubic-bezier(.4,0,.2,1) both}
+  ul.articles a[target="_blank"]:hover .wr-ic svg{transform:none}
+}
+/* every article list: text on the left, icon centred on the right */
+ul.articles:not(.wr-list) a{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:20px;align-items:center;padding-right:4px}
+ul.articles a::after,ul.articles a:not([target="_blank"])::after{content:none}
+ul.articles .wr-t,ul.articles .wr-ic{margin-top:0;font-size:inherit;color:inherit}
+ul.articles .wr-ic svg{display:block;width:18px;height:18px;color:var(--soft);transition:color .15s}
+ul.articles a:hover .wr-ic svg{color:var(--accent)}
