@@ -517,7 +517,8 @@ main{position:relative}
 @media (prefers-reduced-motion:reduce){.contact h2 .rot i,.contact h2 .rot i b{transition:none}}
 
 /* headline word: morph (letters travel, fall and land) */
-.rot[data-anim="morph"] i{position:relative;display:block;height:1.08em}
+.rot[data-anim="morph"] i{position:relative}
+.rot[data-anim="morph"] i .gh{visibility:hidden}
 .rot[data-anim="morph"] i b{position:absolute;left:0;top:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
 /* glitch */
 .rot[data-anim="glitch"] i{position:relative}
