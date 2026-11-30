@@ -57,10 +57,16 @@ p{margin:0 0 1em}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .clients{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-top:24px}
 .clients p{color:var(--soft);font-size:.9375rem;margin-bottom:12px}
-.logos{--logo-0:url("/assets/wfp.svg");--logo-1:url("/assets/img-0126eccaa0.svg");--logo-2:url("/assets/asi-mark.svg");--logo-3:url("/assets/img-f113862a0d.svg");--logo-4:url("/assets/uride-horizontal.png");--logo-5:url("/assets/img-830ba48914.svg");--logo-6:url("/assets/breethe.svg");--logo-7:url("/assets/img-426e41ec9a.svg");--logo-8:url("/assets/goal-tracker.svg");list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:16px 20px}
-.logo{height:64px;display:flex;align-items:center;justify-content:center}
-.logo::before{content:"";transform:translateY(var(--dy,0));width:min(100%,calc(var(--h) * var(--r)));aspect-ratio:var(--r);background:#C9DAD2;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-@media (max-width:640px){.logos{grid-template-columns:repeat(3,1fr);gap:12px 20px}.logo::before{width:min(100%,calc(var(--h) * var(--r) * .85))}}
+.ticker{position:relative;margin:4px calc(-1 * var(--pad)) 0;padding:10px 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
+.ticker::-webkit-scrollbar{display:none}
+.ticker .track{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content}
+.logo{flex:none;height:64px;width:calc(var(--h) * var(--r));margin-right:56px;display:flex;align-items:center;justify-content:center}
+.logo::before{content:"";transform:translateY(var(--dy,0));width:100%;aspect-ratio:var(--r);background:#C9DAD2;transition:background .2s;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.ticker .track{animation:ticker-scroll var(--dur,90s) linear infinite}.ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.ticker .dup{display:none}}
+@keyframes ticker-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (max-width:640px){.logo{margin-right:40px;width:calc(var(--h) * var(--r) * .85)}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}
