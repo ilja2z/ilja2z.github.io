@@ -540,3 +540,6 @@ ul.articles a:hover .wr-ic svg{color:var(--accent)}
 .hired-list h3{font-size:clamp(1.375rem,2.2vw,1.75rem);margin-bottom:10px}
 .hired-list p{color:var(--muted);margin:0;max-width:34em}
 @media (max-width:760px){.hired-list{grid-template-columns:minmax(0,1fr)}}
+
+.hero h1 .iv-mark{display:inline-flex;align-items:center;justify-content:center;vertical-align:.12em;width:.62em;height:.62em;margin-right:.14em;border-radius:.14em;background:#1C4A3A;color:var(--accent);font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.62em;letter-spacing:-.04em;line-height:1;-webkit-text-fill-color:currentColor;animation:none}
+.hero h1 .iv-mark{font-size:.26em;width:1.75em;height:1.75em;border-radius:.4em;vertical-align:1.6em;margin-right:.35em;letter-spacing:-.03em}
