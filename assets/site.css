@@ -525,18 +525,10 @@ ul.articles .wr-t,ul.articles .wr-ic{margin-top:0;font-size:inherit;color:inheri
 ul.articles .wr-ic svg{display:block;width:18px;height:18px;color:var(--soft);transition:color .15s}
 ul.articles a:hover .wr-ic svg{color:var(--accent)}
 
-/* Hero with result cards (2 Dec 2026) */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:clamp(32px,5vw,72px);align-items:end}
-.hero-grid .hero-main{min-width:0}
-.hero-grid h1{font-size:clamp(3.25rem,9vw,8rem)}
-.hero-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.hero-cards a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:border-color .15s,transform .15s}
-.hero-cards a:hover{border-color:var(--accent);transform:translateY(-2px)}
-.hero-cards b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.4vw,2.75rem);letter-spacing:-.03em;line-height:1;color:var(--accent);margin-bottom:8px}
-.hero-cards .hc-label{display:block;color:var(--text);font-weight:500;font-size:1rem;line-height:1.3}
-.hero-cards .hc-src{display:block;color:var(--soft,var(--muted));font-size:.8125rem;margin-top:6px}
-@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);align-items:start}.hero-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.hero-cards{grid-template-columns:minmax(0,1fr)}.hero-cards a{padding:16px 18px}}
+/* Hero metrics as text (2 Dec 2026) */
+.hero-metrics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px clamp(32px,5vw,64px)}
+.hero-metrics b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.75rem,2.8vw,2.5rem);letter-spacing:-.02em;line-height:1;color:var(--text)}
+.hero-metrics span{display:block;color:var(--soft);font-size:.9375rem;margin-top:8px}
 
 /* What I keep getting hired for */
 .hired{padding:clamp(72px,9vw,128px) 0 0}
