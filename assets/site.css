@@ -357,9 +357,9 @@ ul.wr-list a[target="_blank"]:hover .wr-ic svg{transform:translate(1px,-1px)}
 ul.wr-list a:not([target="_blank"]):hover .wr-ic svg{transform:translateX(2px)}
 @media (max-width:640px){ul.wr-list a{grid-template-columns:88px minmax(0,1fr) 18px;gap:14px}.wr-thumb{width:88px}}
 @media (max-width:760px){.wr-feature{grid-template-columns:1fr}}
-.hero-news{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:5px 14px 5px 5px;margin-bottom:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:.9375rem;font-weight:500;text-decoration:none;transition:border-color .15s}
-.hero-news:hover{border-color:var(--accent)}
-.hero-news .new{flex:none;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.hero-news{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-bottom:clamp(20px,3vw,32px);color:var(--muted);font-size:.9375rem;font-weight:500;text-decoration:none;transition:color .15s}
+.hero-news:hover{color:var(--text)}
+.hero-news .k{flex:none;color:var(--soft);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.hero-news .sep{color:var(--soft);margin:0 -2px}
 .hero-news .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero-news svg{flex:none;color:var(--accent)}
 
@@ -422,7 +422,7 @@ ul.post-links{list-style:none;padding:0;margin:0;border-top:1px solid var(--line
   .hero h1 .last{animation:hero-fill 12s cubic-bezier(.45,0,.55,1) infinite}
   .hero h1 .role{width:fit-content;background:linear-gradient(100deg,var(--accent) 40%,#C9F7E1 50%,var(--accent) 60%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .hero h1 .role.shine{animation:hero-shine 2.8s cubic-bezier(.45,0,.55,1) 1}
-  .hero-news .new.pulse{animation:new-pulse 1.6s cubic-bezier(.22,1,.36,1) 2}
+  
 }
 @media (max-width:640px){.ticker{--fade:44px}}
 
