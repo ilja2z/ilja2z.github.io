@@ -1,8 +1,7 @@
-/* Analytics: Google Analytics 4, Amplitude, Microsoft Clarity and Hotjar (Contentsquare) after consent, plus custom events.
+/* Analytics: Google Analytics 4, Amplitude, Microsoft Clarity and Hotjar (Contentsquare), loaded on every visit (no cookie banner), plus custom events.
    ?notrack=1 turns tracking off on this browser (for the owner), ?notrack=0 turns it back on. */
 (function () {
   var GA_ID = 'G-5RKHK6YKF4';
-  var KEY = 'iv-consent';
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -75,40 +74,8 @@
     queue = [];
   }
 
-  function banner() {
-    if (owner || document.querySelector('.consent')) return;
-    var el = document.createElement('div');
-    el.className = 'consent';
-    el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-label', 'Cookie consent');
-    el.innerHTML =
-      '<p>I use analytics cookies to see which case studies people read. No ads, nothing sold.</p>' +
-      '<div class="consent-btns"><button class="btn" type="button" data-c="no">Decline</button>' +
-      '<button class="btn primary" type="button" data-c="yes">Accept</button></div>';
-    el.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-c]');
-      if (!b) return;
-      store.set(KEY, b.dataset.c === 'yes' ? 'granted' : 'denied');
-      if (b.dataset.c === 'yes') startGA();
-      el.remove();
-    });
-    document.body.appendChild(el);
-  }
-
   function init() {
-    var c = store.get(KEY);
-    if (c === 'granted') startGA();
-    else if (!c) banner();
-
-    var foot = document.querySelector('footer .wrap');
-    if (foot && !foot.querySelector('.cookie-link')) {
-      var a = document.createElement('button');
-      a.type = 'button';
-      a.className = 'cookie-link';
-      a.textContent = 'Cookie settings';
-      a.addEventListener('click', function () { store.del(KEY); banner(); });
-      foot.appendChild(a);
-    }
+    startGA();
 
     var page = location.pathname.replace(/^\/|\/$/g, '') || 'home';
     var caseName = (document.querySelector('.case-title') || {}).textContent || '';
