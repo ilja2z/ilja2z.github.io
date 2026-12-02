@@ -524,3 +524,27 @@ ul.articles a::after,ul.articles a:not([target="_blank"])::after{content:none}
 ul.articles .wr-t,ul.articles .wr-ic{margin-top:0;font-size:inherit;color:inherit}
 ul.articles .wr-ic svg{display:block;width:18px;height:18px;color:var(--soft);transition:color .15s}
 ul.articles a:hover .wr-ic svg{color:var(--accent)}
+
+/* Hero with result cards (2 Dec 2026) */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:clamp(32px,5vw,72px);align-items:end}
+.hero-grid .hero-main{min-width:0}
+.hero-grid h1{font-size:clamp(3.25rem,9vw,8rem)}
+.hero-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hero-cards a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:border-color .15s,transform .15s}
+.hero-cards a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hero-cards b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.4vw,2.75rem);letter-spacing:-.03em;line-height:1;color:var(--accent);margin-bottom:8px}
+.hero-cards .hc-label{display:block;color:var(--text);font-weight:500;font-size:1rem;line-height:1.3}
+.hero-cards .hc-src{display:block;color:var(--soft,var(--muted));font-size:.8125rem;margin-top:6px}
+@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);align-items:start}.hero-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.hero-cards{grid-template-columns:minmax(0,1fr)}.hero-cards a{padding:16px 18px}}
+
+/* What I keep getting hired for */
+.hired{padding:clamp(72px,9vw,128px) 0 0}
+.hired h2 .thin{font-weight:200;letter-spacing:-.02em}
+.hired h2 .hl{color:var(--accent)}
+.hired-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hired-list li{background:var(--surface);padding:clamp(24px,3vw,36px)}
+.hired-list .hn{display:block;font-family:var(--display);font-weight:200;font-size:1.5rem;color:var(--accent);margin-bottom:14px}
+.hired-list h3{font-size:clamp(1.375rem,2.2vw,1.75rem);margin-bottom:10px}
+.hired-list p{color:var(--muted);margin:0;max-width:34em}
+@media (max-width:760px){.hired-list{grid-template-columns:minmax(0,1fr)}}
