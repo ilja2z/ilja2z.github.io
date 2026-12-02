@@ -546,3 +546,4 @@ ul.articles a:hover .wr-ic svg{color:var(--accent)}
 .hero-metrics a{display:inline-block;margin-top:2px;font-size:.9375rem;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
 .hero-metrics a:hover,.hero-metrics a:focus-visible{border-bottom-color:currentColor}
 @media (max-width:900px){.hero-metrics{grid-template-columns:repeat(2,auto)}}
+.hero .lede{max-width:46em}
