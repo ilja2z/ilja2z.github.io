@@ -541,3 +541,4 @@ ul.articles a:hover .wr-ic svg{color:var(--accent)}
 @media (max-width:900px){.hero-metrics{grid-template-columns:repeat(2,auto)}}
 .hero .lede{max-width:46em}
 .stat .dom{display:inline}@media (max-width:760px){.stat .dom{display:none}}
+.status i{display:none}
