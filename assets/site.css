@@ -177,6 +177,16 @@ section{padding:clamp(64px,9vw,120px) 0}
 .lead-grid .acc-item h3{font-size:1.25rem}
 @media (max-width:900px){.lead-grid{grid-template-columns:minmax(0,1fr)}.lead-intro{position:static}}
 
+/* leadership: seven years in six lines */
+.lead-years{margin:clamp(40px,6vw,72px) 0 0}
+.lead-years h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:12px}
+.lead-years ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lead-years li{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,9.6fr);gap:24px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.lead-years li:last-child{border-bottom:1px solid var(--line)}
+.lead-years .y{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead-years p{margin:0;max-width:44em}
+@media (max-width:760px){.lead-years li{grid-template-columns:1fr;gap:4px}}
+
 /* experience */
 .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .timeline{list-style:none;margin:0;padding:0}
