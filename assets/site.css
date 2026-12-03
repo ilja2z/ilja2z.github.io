@@ -548,7 +548,7 @@ ul.articles a:hover .wr-ic svg{color:var(--accent)}
 .hired h2 .hl{color:var(--accent)}
 .hired-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .hired-list li{background:var(--surface);padding:clamp(24px,3vw,36px)}
-.hired-list .hn{display:block;font-family:var(--display);font-weight:200;font-size:1.5rem;color:var(--accent);margin-bottom:14px}
+.hired-list .hn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:#1C4A3A;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.125rem;letter-spacing:-.04em;line-height:1;color:var(--accent);margin-bottom:20px}
 .hired-list h3{font-size:clamp(1.375rem,2.2vw,1.75rem);margin-bottom:10px}
 .hired-list p{color:var(--muted);margin:0;max-width:34em}
 @media (max-width:760px){.hired-list{grid-template-columns:minmax(0,1fr)}}
