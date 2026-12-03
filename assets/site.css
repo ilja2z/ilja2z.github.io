@@ -490,6 +490,9 @@ main{position:relative}
 /* case titles link to the case */
 .case-title a{color:inherit;text-decoration:none;transition:color .15s}
 .case-title a:hover{color:var(--accent)}
+.case-title .thin{font-weight:200;letter-spacing:-.025em}
+.case-title a.co{color:var(--accent)}
+.case-title a.co:hover{color:#C9F7E1;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
 /* quote card: a ring fills around the active face like a clock */
 .lq-face{position:relative}
 .lq-ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;transform:rotate(-90deg)}
