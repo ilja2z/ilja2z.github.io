@@ -19,6 +19,15 @@
       panel.classList.toggle('open', !open);
     });
   });
+  // open a chapter when the page is opened with its #anchor
+  var openFromHash = function(){
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var item = document.getElementById(id); if (!item || !item.classList.contains('acc-item')) return;
+    var b = item.querySelector('.acc-trigger'), p = item.querySelector('.acc-panel'); if (!b || !p) return;
+    b.setAttribute('aria-expanded', 'true'); p.classList.add('open');
+    setTimeout(function(){ item.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'}); }, 80);
+  };
+  window.addEventListener('hashchange', openFromHash); openFromHash();
 
 
   // recommendations
