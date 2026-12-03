@@ -600,3 +600,10 @@ body.menu-open{overflow:hidden}
 html.rv-on .rv{opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity .7s ease-out,transform .7s ease-out,filter .7s ease-out}
 html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){html.rv-on .rv{opacity:1;transform:none;filter:none;transition:none}}
+
+.m-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + (var(--header-h) - 44px)/2);right:max(14px,calc(env(safe-area-inset-right,0px) + 14px));width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
+.m-close span{position:absolute;left:11px;top:21px;width:22px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1) .05s}
+.m-close span:nth-child(1){transform:rotate(0)}
+.m-close span:nth-child(2){transform:rotate(0)}
+body.menu-open .m-close span:nth-child(1){transform:rotate(45deg)}
+body.menu-open .m-close span:nth-child(2){transform:rotate(-45deg)}

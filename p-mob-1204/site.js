@@ -373,7 +373,7 @@
     };
     btn.addEventListener('click',function(){open(btn.getAttribute('aria-expanded')!=='true');});
     scrim.addEventListener('click',function(){open(false);});
-    menu.addEventListener('click',function(e){if(e.target.closest('a'))open(false);});
+    menu.addEventListener('click',function(e){if(e.target.closest('a,.m-close'))open(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
   }
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
