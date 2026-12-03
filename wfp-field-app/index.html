@@ -501,7 +501,7 @@ body.bare .island,body.bare .homebar{display:none}
         <button data-s="f1slow"><b>Weak field connection</b><small>The download takes longer and drops once. The last card waits for it.</small></button>
         <div class="grp">Flow 2 · Lite tier · Android 8, 360 px</div>
         <button data-s="f2"><b>Report with no signal</b><small>Seven taps from the map to a queued report, about 38 KB.</small></button>
-        <button data-s="f2back"><b>Signal comes back</b><small>Same report. The network returns a few seconds after it is queued.</small></button>
+        <button data-s="f2back"><b>Signal comes back</b><small>Same report. The network returns a few seconds after it is queued, and the report goes out on its own.</small></button>
       </div>
     </div>
     <div class="panel ctrl">
@@ -967,15 +967,22 @@ function submitReport(){
   if(S.online){ setTimeout(()=>{ r.st='sent'; r.fresh=false; render(); toast('Report sent, <b>38 KB</b>.'); }, 1200); }
   else{
     toast('Saved on the phone, <b>38 KB</b>. It goes out when the network returns.', false, 4200);
-    if(S.autoBack){ clearTimeout(backT); backT = setTimeout(()=>{ setNet(true, true); S.notice = null; render(); toast('The network is back. Tap <b>Send all unsent</b>.', false, 4500); }, 4500); }
+    if(S.autoBack){ clearTimeout(backT); backT = setTimeout(()=>{ setNet(true, true); S.notice = null; render(); netBack(); }, 4500); }
   }
   setTimeout(()=>{ r.fresh = false; }, 1700);
 }
-function sendAll(){
+/* When the network returns, queued reports go out on their own; the button stays as a manual fallback. */
+function netBack(){
+  const n = S.reports.filter(r => r.st==='unsent' || r.st==='error').length;
+  if(!n) return;
+  toast(`The network is back. Sending <b>${n} queued ${n===1?'report':'reports'}</b>.`, false, 3600);
+  setTimeout(()=>{ if(S.online) sendAll(true); }, 700);
+}
+function sendAll(auto){
   const q = S.reports.filter(r => r.st==='unsent' || r.st==='error');
   if(!q.length) return;
   if(!S.online){ S.notice = 'nosig'; render(); return; }
-  S.notice = null; q.forEach(r => r.st = 'sending'); render(); ptrack('send_all', {n:q.length});
+  S.notice = null; q.forEach(r => r.st = 'sending'); render(); ptrack('send_all', {n:q.length, auto:auto===true});
   q.forEach((r,i) => setTimeout(()=>{ r.st = 'sent'; if(i===q.length-1){ S.notice = 'sent'; } render(); }, 900 + i*650));
 }
 const NOT_IN = n => toast(`${n} isn’t part of this sample flow.`, true, 2400);
@@ -1037,7 +1044,7 @@ app.addEventListener('click', e=>{
       S.manual = {lat:la, lng:lo}; S.locMode = 'manual'; S.pin = {x:Math.max(6,Math.min(94, 50 + (lo-72.29)/0.011)), y:Math.max(10,Math.min(70, 46 - (la-18.62)/0.012))}; S.sheet = null; render(); break; }
     case 'pass': S.rep.pass = v; render(); setTimeout(()=>go('desc'), 180); break;
     case 'submit': submitReport(); break;
-    case 'sendall': sendAll(); break;
+    case 'sendall': sendAll(false); break;
     case 'cancel': S.sheet = 'cancel'; render(); break;
     case 'savedraft': { const now = new Date(); S.reports.unshift({id:'d'+Date.now(), c:S.rep.c||'landslide', date:'Today', time:`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`, st:'draft', fresh:true}); S.sheet = null; S.rep = newRep(); S.photo = false; S.desc=''; S.hist = S.hist.filter(s => s==='home' || s==='map').slice(-1); S.screen = 'reports'; render('in'); toast('Saved as a draft.'); break; }
     case 'discard': S.sheet = null; S.rep = newRep(); S.photo = false; S.desc=''; { const base = S.hist.find(s => s==='home' || s==='map') || (S.tier==='full'?'home':'map'); S.hist = []; S.screen = base; render('back'); } break;
@@ -1078,7 +1085,7 @@ function setScenario(sc){
 }
 $('#scen').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) setScenario(b.dataset.s); });
 $('#restart').onclick = () => setScenario(S.scenario);
-$('#net').onclick = () => { setNet(!S.online); ptrack('network', {on:S.online}); };
+$('#net').onclick = () => { setNet(!S.online); ptrack('network', {on:S.online}); if(S.online) netBack(); };
 $('#jump').addEventListener('change', e=>{
   const v = e.target.value; e.target.value = ''; if(!v) return;
   const f1 = ['welcome','tour','tourlast','focus','follow','home'].includes(v);
