@@ -40,6 +40,7 @@ p{margin:0 0 1em}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{background:#7BEBBA;border-color:#7BEBBA;color:var(--accent-ink)}
 .nav .btn{min-height:40px;padding:0 16px;color:var(--accent-ink)}
+@media (max-width:900px){.nav .hide-md{display:none}}
 @media (max-width:640px){.nav .hide-sm{display:none}.status .long{display:none}.status .short{display:inline}}
 @media (max-width:480px){.nav .hide-xs{display:none}.nav{gap:16px}}
 
@@ -186,6 +187,11 @@ section{padding:clamp(64px,9vw,120px) 0}
 .lead-years .y{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lead-years p{margin:0;max-width:44em}
 @media (max-width:760px){.lead-years li{grid-template-columns:1fr;gap:4px}}
+.lead-years p a{color:var(--accent);text-underline-offset:3px}
+.lead-years .lead{color:var(--muted);margin:0 0 16px;max-width:44em}
+.acc-item[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-h) + 12px)}
+.wwm-page .next-case{margin-top:clamp(48px,7vw,88px)}
+.wwm-page{padding-bottom:clamp(56px,8vw,104px)}
 
 /* experience */
 .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
