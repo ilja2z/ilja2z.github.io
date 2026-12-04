@@ -591,12 +591,12 @@ header.named .status .who-d,header.named .status .who-r{opacity:1}
 body.menu-open .m-scrim{opacity:1}
 body.menu-open .m-menu{transform:none}
 body.menu-open{overflow:hidden}
-@media (max-width:640px){
+@media (max-width:1023px){
   html.has-mmenu header .nav{display:none}
   html.has-mmenu .nav-toggle{display:block}
-  .lede-more{display:none}
 }
-@media (min-width:641px){.m-menu,.m-scrim{display:none!important}}
+@media (max-width:640px){.lede-more{display:none}}
+@media (min-width:1024px){.m-menu,.m-scrim{display:none!important}}
 /* ===== scroll reveal ===== */
 html.rv-on .rv{opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity .7s ease-out,transform .7s ease-out,filter .7s ease-out}
 html.rv-on .rv.in{opacity:1;transform:none;filter:none}
