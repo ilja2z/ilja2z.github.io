@@ -23,6 +23,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=1796343438">
+<style>
+.wwm-page .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.wwm-page .fit-col{border:1px solid var(--line,rgba(255,255,255,.12));border-radius:16px;padding:20px 22px}
+.wwm-page .fit-col h3{margin:0 0 12px;font-size:1.05rem}
+.wwm-page .fit-col ul{list-style:none;margin:0;padding:0}
+.wwm-page .lead-years .fit-col li{display:block;position:relative;padding:0 0 0 26px;margin:0 0 12px;border:0;color:var(--text,inherit)}
+.wwm-page .lead-years .fit-col li::before{position:absolute;left:0;top:0;font-weight:700}
+.wwm-page .lead-years .fit-col.yes li::before{content:"\2713";color:var(--accent)}
+.wwm-page .lead-years .fit-col.no li::before{content:"\2715";color:var(--muted)}
+.wwm-page .fit-col a{color:var(--accent);text-underline-offset:3px}
+.wwm-page .fit-note{color:var(--muted);margin:14px 0 0;max-width:44em}
+.wwm-page .fit-note a{color:var(--accent);text-underline-offset:3px}
+@media (max-width:760px){.wwm-page .fit{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +61,7 @@
     <div class="wrap">
       <a class="crumb" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Home</a>
       <h1 class="case-title">Working <span class="thin">with</span> me</h1>
-      <p class="case-sub">A short guide for the people I will work with: what you can expect from me, how the team runs, what I look for and how we make decisions. The stories behind it are in the <a href="/work/leadership/" style="color:var(--accent);text-underline-offset:3px">leadership case</a>.</p>
+      <p class="case-sub">A short guide for two kinds of readers: designers who will work with me, and the founders and product leaders deciding whether to hire me. The stories behind it are in the <a href="/work/leadership/" style="color:var(--accent);text-underline-offset:3px">leadership case</a>.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Head of Design, Design Director or Design Lead, hands-on</dd>
         <dt>Team</dt><dd>Up to 6 designers reporting directly to me, on up to 4 products at once</dd>
@@ -56,32 +70,36 @@
 
       <div class="lead-years" role="group" aria-labelledby="wwm-1">
         <h2 id="wwm-1">What you can expect from me</h2>
+        <p class="lead">For designers on my team.</p>
         <ol>
-          <li><span class="y">I still design</span><p>I run the team and own a product myself, from discovery to release. I cover for designers on vacation or sick leave, so I know <a href="/work/leadership/#team">every project from the inside</a>.</p></li>
-          <li><span class="y">No distance</span><p>It is safe to tell me anything, so problems reach me early. I trust you with your project and step in when you ask or when I see a risk. I <a href="/work/leadership/#my-style">protect the team</a> from outside pressure.</p></li>
-          <li><span class="y">The right project</span><p>I plan capacity two weeks ahead and match projects to what you are strong at and what you want to do. I don&rsquo;t <a href="/work/leadership/#who-works-on-what">push a designer onto a project</a> they don&rsquo;t want.</p></li>
-          <li><span class="y">Growth and pay</span><p>Goals every year, a skill map and one-to-ones. I push for <a href="/work/leadership/#growing-people">pay reviews</a> myself, at least once a year, and help you build the case.</p></li>
+          <li><span class="y">I unblock you</span><p>My job is to clear the way: get the answer from product or engineering, push a stuck decision, find what you need. I design too, so I know the product from the inside and can <a href="/work/leadership/#team">jump into the hard part with you</a>. When you are away, your work keeps moving.</p></li>
+          <li><span class="y">Safe to say anything</span><p>Problems reach me early because nobody gets punished for raising them. I trust you with your work and step in when you ask, when I can help, or when I see a risk. I <a href="/work/leadership/#my-style">protect the team</a> from outside pressure.</p></li>
+          <li><span class="y">Work that fits you</span><p>I plan the team&rsquo;s load a sprint ahead and match work to what you are strong at and what you want to learn. I don&rsquo;t <a href="/work/leadership/#who-works-on-what">push you into work</a> you don&rsquo;t want.</p></li>
+          <li><span class="y">A clear path to grow</span><p>A skill map, goals for the year and regular one-to-ones, so you always know where you stand. When you are ready for more, I start the <a href="/work/leadership/#growing-people">pay review</a> myself and help you build the case.</p></li>
         </ol>
       </div>
 
       <div class="lead-years" role="group" aria-labelledby="wwm-2">
-        <h2 id="wwm-2">How the team runs</h2>
+        <h2 id="wwm-2">What I expect from you</h2>
+        <p class="lead">For designers on my team.</p>
         <ol>
-          <li><span class="y">Every day</span><p>A short design sync on what each of us is working on.</p></li>
-          <li><span class="y">Every week</span><p>A design critique, and a design talk about whatever is hard right now.</p></li>
-          <li><span class="y">Every two weeks</span><p>One of us shares something new: a book, a course, a masterclass.</p></li>
-          <li><span class="y">For the people</span><p>A weekly happy-crappy round, where each person shares one good and one bad thing from the week, about work or not. And TunesDay: every Tuesday everyone drops a track they are listening to and the team talks about it.</p></li>
+          <li><span class="y">Own your work</span><p>We start together: I show you the product, the people and the system. Then you lead it, with help from me when you ask for it.</p></li>
+          <li><span class="y">Raise red flags early</span><p>Tell me when something goes wrong while it is still small. Bad news early is never a problem. Bad news late is.</p></li>
+          <li><span class="y">Bring something to look at</span><p>Don&rsquo;t ask me how. Try first, then come with options, a draft or a prototype, and we pick the option that solves the problem best, not the one that looks best.</p></li>
+          <li><span class="y">Speak for your decisions</span><p>Explain your design to product and engineering yourself, in your own words. I back you, I don&rsquo;t speak for you.</p></li>
         </ol>
       </div>
 
       <div class="lead-years" role="group" aria-labelledby="wwm-3">
-        <h2 id="wwm-3">What I look for in a designer</h2>
-        <p class="lead">These are the four signs I use when I decide that someone is ready for <a href="/work/leadership/#growing-people">the next grade</a>.</p>
+        <h2 id="wwm-3">How the team runs</h2>
+        <p class="lead">The rhythm we keep as a design team.</p>
         <ol>
-          <li><span class="y">Growing scope</span><p>From working in a pair, to finishing a project I started, to running one on your own with only spot help from me.</p></li>
-          <li><span class="y">Early red flags</span><p>You tell me when something goes wrong while it is still small.</p></li>
-          <li><span class="y">Fast learning</span><p>You look for the answer first, then come with what you found.</p></li>
-          <li><span class="y">Your own voice</span><p>You talk to the client or the product owner yourself.</p></li>
+          <li><span class="y">Every day</span><p>A short design sync on what each of us is working on.</p></li>
+          <li><span class="y">Every week</span><p>A design critique, and a design talk about whatever is hard right now.</p></li>
+          <li><span class="y">Every two weeks</span><p>A one-to-one with each designer: what went well, what got in the way, and what comes next.</p></li>
+          <li><span class="y">Every month</span><p>One of us shares something new: a book, a course, a masterclass, a tool or a technique worth trying.</p></li>
+          <li><span class="y">Happy-crappy</span><p>Once a week each person shares one good and one bad thing from the week, about work or not.</p></li>
+          <li><span class="y">TunesDay</span><p>Every Tuesday everyone drops a track they are listening to, and the team talks about it.</p></li>
         </ol>
       </div>
 
@@ -89,25 +107,41 @@
         <h2 id="wwm-4">How we make decisions</h2>
         <p class="lead">With founders, product and engineering.</p>
         <ol>
-          <li><span class="y">Early</span><p>I join presales and early product talks, so design knows <a href="/work/leadership/#who-works-on-what">what is coming</a> and who has room for it.</p></li>
+          <li><span class="y">Early</span><p>I join the earliest product talks, while ideas are still taking shape, so design knows <a href="/work/leadership/#who-works-on-what">what is coming</a> and who has room for it.</p></li>
           <li><span class="y">Evidence</span><p>When we disagree, I don&rsquo;t argue. I put both versions in front of the people who use them. A <a href="/work/asi-esp/">pricing grid at ASI Central</a> was settled this way.</p></li>
-          <li><span class="y">No silent veto</span><p>With project managers we agree on a <a href="/work/leadership/#decisions">one-week window</a> for feedback. If none arrives, the team decides and moves on.</p></li>
+          <li><span class="y">No silent veto</span><p>A rule I have used with product managers across many products: a <a href="/work/leadership/#decisions">one-week window</a> for feedback. If none arrives, the team decides and moves on.</p></li>
           <li><span class="y">Handoff</span><p>The handoff is a <a href="/work/leadership/#handoff">clickable prototype in code</a>, built from the design system, with Figma alongside.</p></li>
         </ol>
       </div>
 
       <div class="lead-years" role="group" aria-labelledby="wwm-5">
-        <h2 id="wwm-5">Where I fit best</h2>
-        <ol>
-          <li><span class="y">Starting from zero</span><p>A startup or a new product where nothing is set yet and the design function has to be built from scratch, starting with me as the only designer.</p></li>
-          <li><span class="y">Rebuilding</span><p>A team that knows what it no longer wants and needs its design process rebuilt, including the <a href="/work/leadership/#claude-system">AI-native way of working</a> I have already brought into commercial products.</p></li>
-          <li><span class="y">Growing</span><p>A product about to grow from one or two designers into a real team that works as one.</p></li>
-          <li><span class="y">New domains</span><p>I also join existing teams and pick up how they already work. In eight years at Valor I worked on 20+ products myself, and 50+ went through my team and our presales, so I learn a new domain fast.</p></li>
-        </ol>
+        <h2 id="wwm-5">The fit test</h2>
+        <p class="lead">For founders and product leaders.</p>
+        <div class="fit">
+          <div class="fit-col yes">
+            <h3>Hire me if</h3>
+            <ul>
+              <li>You are building the <a href="/work/leadership/#who-works-on-what">design function from zero</a> and need to turn a chaos of ideas into a product with real numbers. I start as the only designer (<a href="/work/wfp/">UN WFP Logistics Cluster</a>).</li>
+              <li>Your team needs its design process rebuilt, including the <a href="/work/leadership/#claude-system">AI-native way of working</a> I have already brought into commercial products (<a href="/work/asi-esp/">ASI Central</a>, <a href="/work/mabrook/">Mabrook</a>).</li>
+              <li>Your product is growing from one or two designers into a team that works as one (<a href="/work/leadership/#team">Valor</a>: separate project designers became one team).</li>
+              <li>You want a lead who runs the team, designs alongside it and measures the results (<a href="/work/mabrook/">Mabrook</a>: 4&times; monthly active users).</li>
+            </ul>
+          </div>
+          <div class="fit-col no">
+            <h3>Don&rsquo;t hire me if</h3>
+            <ul>
+              <li>You need a manager of managers for a design organisation of 20+. My largest team was six direct reports in a flat structure; I haven&rsquo;t led through other managers yet.</li>
+              <li>Design only decorates decisions that are already made. I join before the decisions, not after.</li>
+              <li>You want a lead who only executes: takes the roadmap as given and treats research and the design system as overhead. I do best when design helps decide what we build, and I stay close to the work.</li>
+              <li>Decisions are settled by rank, not by users and data. When opinions clash, I test with users and look at the numbers.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fit-note">I also join existing teams and pick up how they already work. In 11 years I worked on <a href="/#experience">50+ products</a> myself, and 100+ went through my team and our presales, so I learn a new domain fast.</p>
       </div>
 
       <a class="next-case" href="/work/leadership/">
-        <span><small>The stories behind this</small><b>Leading design at Valor Software</b><span class="d">Twelve short chapters: hiring, growing people, hard conversations, layoffs and the AI workflow.</span></span>
+        <span><small>The stories behind this</small><b>Leading design at Valor Software</b><span class="d">Thirteen short chapters: hiring, growing people, hard conversations, the business side and the AI workflow.</span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
