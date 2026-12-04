@@ -600,3 +600,8 @@ body.menu-open{overflow:hidden}
 /* ===== scroll reveal ===== */
 html.rv-on .rv{opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity .7s ease-out,transform .7s ease-out,filter .7s ease-out}
 html.rv-on .rv.in{opacity:1;transform:none;filter:none}
+
+#testimonials .recs{margin-top:0}
+#testimonials .recs-head{margin-bottom:clamp(32px,5vw,56px)}
+#testimonials .recs-head h2{font-size:clamp(2.25rem,5.5vw,4rem)}
+@media (min-width:1024px) and (max-width:1199px){.status .who-d,.status .who-r{display:none}}
