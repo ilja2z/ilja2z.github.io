@@ -601,3 +601,4 @@ body.menu-open{overflow:hidden}
 html.rv-on .rv{opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity .7s ease-out,transform .7s ease-out,filter .7s ease-out}
 html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 .recs[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--header-h) + 24px)}
+@media (min-width:1024px) and (max-width:1199px){.status .who-d,.status .who-r{display:none}}
