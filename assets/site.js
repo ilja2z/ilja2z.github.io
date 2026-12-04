@@ -356,3 +356,68 @@
     a.classList.add(m[2]==='→'?'mi-r':m[2]==='←'?'mi-l':'mi-x');
   });
 })();
+
+// header name on scroll, mobile menu, scroll reveal
+(function(){
+  var header=document.querySelector('header.site-header'); if(!header) return;
+  var status=header.querySelector('.status');
+  if(status && !status.querySelector('.who')){
+    var w=document.createElement('span'); w.className='who'; w.setAttribute('aria-hidden','true');
+    w.innerHTML='Illia Vostrikov<span class="who-d">·</span><span class="who-r">Head of Design</span>';
+    status.appendChild(w);
+  }
+  var h1=document.querySelector('main h1');
+  if(h1 && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){header.classList.toggle('named',!e.isIntersecting && e.boundingClientRect.top<0);});},{rootMargin:'-64px 0px 0px 0px'}).observe(h1);
+  }
+  var nav=header.querySelector('.nav');
+  if(nav){
+    var btn=document.createElement('button'); btn.className='nav-toggle'; btn.type='button';
+    btn.setAttribute('aria-label','Open menu'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','m-menu');
+    btn.innerHTML='<span></span><span></span><span></span>';
+    nav.parentNode.appendChild(btn);
+    var scrim=document.createElement('div'); scrim.className='m-scrim'; scrim.hidden=true;
+    var menu=document.createElement('nav'); menu.className='m-menu'; menu.id='m-menu'; menu.setAttribute('aria-label','Menu'); menu.hidden=true;
+    menu.innerHTML='<button class="m-close" type="button" aria-label="Close menu"><span></span><span></span></button>';
+    [].forEach.call(nav.querySelectorAll('a'),function(a){
+      var c=document.createElement('a'); c.href=a.getAttribute('href');
+      if(a.classList.contains('btn')){c.className='btn primary'; c.textContent=a.textContent;}
+      else{var sp=document.createElement('span'); sp.textContent=a.textContent; c.appendChild(sp); c.dataset.src=a.getAttribute('href');}
+      menu.appendChild(c);
+    });
+    document.body.appendChild(scrim); document.body.appendChild(menu);
+    document.documentElement.classList.add('has-mmenu');
+    var markActive=function(){
+      var p=location.pathname, act=nav.querySelector('a.is-active:not(.btn)'), key=act?act.getAttribute('href'):null;
+      if(!key){
+        if(/^\/working-with-me\//.test(p)) key='/working-with-me/';
+        else if(/^\/work\/leadership\//.test(p)) key='/#leadership';
+        else if(/^\/(work|uride-onboarding)\//.test(p)) key='/#work';
+        else if(/^\/writing\//.test(p)) key='/#writing';
+      }
+      [].forEach.call(menu.querySelectorAll('a[data-src]'),function(c){
+        var on=key && (c.dataset.src===key || c.dataset.src==='/'+key || '/'+c.dataset.src===key);
+        c.classList.toggle('is-active',!!on); if(on) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current');
+      });
+    };
+    var open=function(v){
+      if(v){markActive(); menu.hidden=false; scrim.hidden=false; requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('menu-open');});});}
+      else{document.body.classList.remove('menu-open'); setTimeout(function(){if(!document.body.classList.contains('menu-open')){menu.hidden=true; scrim.hidden=true;}},350);}
+      btn.setAttribute('aria-expanded',v?'true':'false');
+      if(v) menu.querySelector('.m-close').focus(); else if(document.activeElement && menu.contains(document.activeElement)) btn.focus();
+    };
+    btn.addEventListener('click',function(){open(true);});
+    scrim.addEventListener('click',function(){open(false);});
+    menu.addEventListener('click',function(e){if(e.target.closest('a,.m-close')) open(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape' && document.body.classList.contains('menu-open')) open(false);});
+  }
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=[].slice.call(document.querySelectorAll('main section .wrap > *:not(article), main article.case > *'));
+  var stats=document.querySelector('.stats'); if(stats) els.push(stats);
+  els=els.filter(function(el){return el.getBoundingClientRect().top>innerHeight;});
+  if(!els.length) return;
+  document.documentElement.classList.add('rv-on');
+  els.forEach(function(el){el.classList.add('rv');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  els.forEach(function(el){io.observe(el);});
+})();
