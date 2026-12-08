@@ -27,6 +27,19 @@
 .nf-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .nf-act .btn{min-height:48px;padding:0 26px}
 @media (prefers-reduced-motion:reduce){.nf-code,.nf-code::after{animation:none}.nf-code{background-position:50% 50%}}
+
+.nf-var{display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(16px,3vw,32px)}
+.nf-lab{font:500 .75rem/1 monospace;color:var(--soft);margin-bottom:6px}
+.nf-code span{display:inline-block}
+.nf-a{animation:nf-flow 9s ease-in-out infinite alternate,nf-breathe 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes nf-breathe{0%,12%,100%{font-weight:800}50%,62%{font-weight:200}}
+.nf-b span{animation:nf-wave 4.8s cubic-bezier(.45,0,.55,1) infinite}
+.nf-b span:nth-child(2){animation-delay:.45s}
+.nf-b span:nth-child(3){animation-delay:.9s}
+@keyframes nf-wave{0%,60%,100%{font-weight:240}25%,35%{font-weight:800}}
+.nf-c span:nth-child(odd){animation:hero-thin 8s cubic-bezier(.45,0,.55,1) infinite}
+.nf-c span:nth-child(2){animation:hero-fill 8s cubic-bezier(.45,0,.55,1) infinite}
+@media (prefers-reduced-motion:reduce){.nf-code span,.nf-a{animation:none}}
 </style>
 </head>
 <body>
@@ -47,7 +60,9 @@
 <main id="main">
   <section class="nf" aria-labelledby="nf-h">
     <div class="nf-in">
-      <div class="nf-code" aria-hidden="true">404</div>
+      <div class="nf-var"><span class="nf-lab">A · Breathe: whole number thin ↔ bold</span><div class="nf-code nf-a" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div></div>
+      <div class="nf-var"><span class="nf-lab">B · Wave: digits thicken one after another</span><div class="nf-code nf-b" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div></div>
+      <div class="nf-var"><span class="nf-lab">C · Swap, like the name: outer 4s and the 0 trade weights</span><div class="nf-code nf-c" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div></div>
       <h1 id="nf-h">Hmm, <span class="thin">that didn’t work</span></h1>
       <p>The page you’re looking for isn’t here. Every good design process has a few dead ends, and you just found one of mine.</p>
       <div class="nf-act">
