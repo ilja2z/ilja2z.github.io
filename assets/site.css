@@ -648,3 +648,7 @@ html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 .cmp-bars .cmp-a{width:100%}
 .acc-body .cmp-rel li{grid-template-columns:118px 1fr}
 @media (max-width:640px){.acc-body .cmp-rel li{grid-template-columns:1fr;gap:2px}}
+
+/* results comparison: group labels */
+.acc-body .cmp-group{margin:6px 0 -4px;font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.acc-body .cmp-group:first-child{margin-top:0}
