@@ -635,3 +635,16 @@ html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 .tl-rel .ad b{color:var(--muted)}
 .tl figcaption{margin-top:16px;font-size:.8125rem;color:var(--soft)}
 @media (max-width:640px){.tl{padding:18px}}
+
+/* results comparison */
+.cmp-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px;font-size:.8125rem;color:var(--muted)}
+.cmp-legend span{display:inline-flex;align-items:center;gap:8px}
+.cmp-legend i{width:18px;height:8px;border-radius:999px;display:inline-block}
+.cmp-a{background:rgba(127,152,142,.45)}
+.cmp-b{background:linear-gradient(90deg,#2F8C64,#52E0A1)}
+.cmp-row{display:grid;gap:8px}
+.cmp-bars{display:grid;gap:5px}
+.cmp-bars span{display:block;height:8px;border-radius:999px}
+.cmp-bars .cmp-a{width:100%}
+.acc-body .cmp-rel li{grid-template-columns:118px 1fr}
+@media (max-width:640px){.acc-body .cmp-rel li{grid-template-columns:1fr;gap:2px}}
