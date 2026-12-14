@@ -605,3 +605,7 @@ html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 #testimonials .recs-head{margin-bottom:clamp(32px,5vw,56px)}
 #testimonials .recs-head h2{font-size:clamp(2.25rem,5.5vw,4rem)}
 @media (min-width:1024px) and (max-width:1199px){.status .who-d,.status .who-r{display:none}}
+
+.rec-grid,.acc-body .rec-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
+.rec-grid .rec{padding:24px}
+.rec-grid .rec-pull{font-size:clamp(1.0625rem,1.5vw,1.25rem);-webkit-line-clamp:6;line-clamp:6;min-height:0}
