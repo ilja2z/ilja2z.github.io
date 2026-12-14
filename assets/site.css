@@ -609,3 +609,4 @@ html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 .rec-grid,.acc-body .rec-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
 .rec-grid .rec{padding:24px}
 .rec-grid .rec-pull{font-size:clamp(1.0625rem,1.5vw,1.25rem);-webkit-line-clamp:6;line-clamp:6;min-height:0}
+.rec-grid .rec-pull{border:0;padding:0;margin:0;color:var(--text)}
