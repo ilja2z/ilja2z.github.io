@@ -37,11 +37,11 @@
 @media (max-width:760px){.wwm-page .fit{grid-template-columns:1fr}}
 </style>
 <style>
-.about-page .about-top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.about-page .about-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"h photo" "text photo";column-gap:48px;align-items:start}.about-page .about-top h1{grid-area:h}.about-page .about-text{grid-area:text}.about-page .about-photo{grid-area:photo;margin-top:8px}
 .about-page .about-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;border:1px solid rgba(255,255,255,.1);display:block}
 .about-page .about-p{max-width:44em;margin:0 0 14px;line-height:1.6}
 .about-page .lead-years ol li p a{color:var(--accent);text-underline-offset:3px}
-@media (max-width:760px){.about-page .about-top{grid-template-columns:1fr;gap:20px}.about-page .about-photo{max-width:none;width:100%;aspect-ratio:auto;order:-1}}
+@media (max-width:760px){.about-page .about-top{grid-template-columns:1fr;grid-template-areas:"h" "photo" "text";row-gap:4px}.about-page .about-photo{max-width:none;width:100%;aspect-ratio:auto;margin:0 0 16px}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 </head>
@@ -67,9 +67,9 @@
   <section class="case-page wwm-page about-page" aria-label="About me">
     <div class="wrap">
       <a class="crumb" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Home</a>
-      <h1 class="case-title">About <span class="thin">me</span></h1>
       <div class="about-top">
-        <div>
+        <h1 class="case-title">About <span class="thin">me</span></h1>
+        <div class="about-text">
           <p class="case-sub">I&rsquo;m Illia Vostrikov, a hands-on Head of Design based in Asturias, Spain. I build design teams that move product numbers and stay together, and I design alongside them.</p>
           <dl class="facts">
             <dt>Role</dt><dd>Head of Design, hands-on. Open to Head of Design, Design Director and Design Lead roles</dd>
@@ -78,7 +78,7 @@
             <dt>Languages</dt><dd>Full professional English, native Ukrainian and Russian, intermediate Spanish</dd>
           </dl>
         </div>
-        <img class="about-photo" src="/p-about-1222/portrait.jpg" alt="Illia Vostrikov" width="898" height="768">
+        <img class="about-photo" src="/p-about-1222/portrait-2.jpg" alt="Illia Vostrikov" width="898" height="768">
       </div>
 
       <div class="lead-years" role="group" aria-labelledby="ab-1">
