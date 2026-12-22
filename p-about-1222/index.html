@@ -38,10 +38,10 @@
 </style>
 <style>
 .about-page .about-top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
-.about-page .about-photo{width:100%;height:auto;border-radius:20px;border:1px solid rgba(255,255,255,.1);display:block}
+.about-page .about-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;border:1px solid rgba(255,255,255,.1);display:block}
 .about-page .about-p{max-width:44em;margin:0 0 14px;line-height:1.6}
 .about-page .lead-years ol li p a{color:var(--accent);text-underline-offset:3px}
-@media (max-width:760px){.about-page .about-top{grid-template-columns:1fr;gap:20px}.about-page .about-photo{max-width:none;width:100%;order:-1}}
+@media (max-width:760px){.about-page .about-top{grid-template-columns:1fr;gap:20px}.about-page .about-photo{max-width:none;width:100%;aspect-ratio:auto;order:-1}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 </head>
@@ -78,7 +78,7 @@
             <dt>Languages</dt><dd>Full professional English, native Ukrainian and Russian, intermediate Spanish</dd>
           </dl>
         </div>
-        <img class="about-photo" src="/p-about-1222/portrait.jpg" alt="Illia Vostrikov" width="560" height="630">
+        <img class="about-photo" src="/p-about-1222/portrait.jpg" alt="Illia Vostrikov" width="898" height="768">
       </div>
 
       <div class="lead-years" role="group" aria-labelledby="ab-1">
